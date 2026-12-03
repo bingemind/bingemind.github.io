@@ -52,6 +52,10 @@ index=ET.parse(r/'sitemap-index.xml');assert any(n.find('s:loc',ns).text=='https
 print('PASS new pages: one H1, indexable, canonical, root sitemap and index')
 baseline='HEAD'
 if subprocess.check_output(['git','log','-1','--format=%s'],cwd=r,text=True).strip()=='AdSense fixes: contact, about, terms, footer, consent, tools-first home':baseline='HEAD^'
+if subprocess.check_output(['git','log','-1','--format=%s'],cwd=r,text=True).startswith('SEO-4'):baseline='HEAD^'
+# SEO-4 rewrites text in the listed variant pages on purpose. Their main bodies are checked in the SEO-4 section below.
+seo4=json.loads((r/'scripts/seo-4.json').read_text()) if (r/'scripts/seo-4.json').is_file() else {}
+seo4_files={u.strip('/')+'/index.html' for u in seo4}
 oldfiles=subprocess.check_output(['git','ls-tree','-r','--name-only',baseline],cwd=r,text=True).splitlines()
 checked=0; mains=0;new_scripts={}
 loader=re.search(r'<script[^>]*adsbygoogle\.js[^>]*></script>',(r/'cake-pan-converter/index.html').read_text())[0]
@@ -78,6 +82,7 @@ for name in oldfiles:
  checked+=1
  if len(Path(name).parts)>1 and Path(name).parts[0] not in ['tools','abhishek-mishra','privacy','about','contact','terms','services']:
   getmain=lambda s:re.search(r'<main\b.*?</main>',s,re.S)[0]
+  if name in seo4_files:continue
   assert getmain(old)==getmain(now),('tool content changed',name);mains+=1
 for p in pages:
  for typ,code in re.findall(r'<script([^>]*)>(.*?)</script>',p.read_text(),re.S):
@@ -196,4 +201,29 @@ for p in r.rglob('*.html'):
   if re.findall(r'<a\b[^>]*\bhref=["\'](#[^"\']*)',old.stdout,re.I)!=[h for h in re.findall(r'<a\b[^>]*\bhref=["\']([^"\']*)',new,re.I) if h.startswith('#')]:seo3c.append(f'In-page link changed: {rel}')
 assert not seo3c,seo3c[:10]
 print('PASS seo-3c: canonical links and in-page # links match 9c89630')
+# SEO-4: unique worked text on templated variant pages. Same title, canonical, schema type, ads loader and one H1.
+seo4_errors=[]
+for url,entry in seo4.items():
+ rel=url.strip('/')+'/index.html';now=(r/rel).read_text()
+ if now.count('<!-- bm-seo4 v1 -->')!=1 or now.count('<!-- /bm-seo4 -->')!=1:seo4_errors.append(f'SEO-4 block count: {rel}');continue
+ block=now[now.index('<!-- bm-seo4 v1 -->'):now.index('<!-- /bm-seo4 -->')]
+ text=re.sub(r'<[^>]+>',' ',block);n=len(re.findall(r"[A-Za-z0-9']+",text))
+ if not 100<=n<=260:seo4_errors.append(f'SEO-4 word count {n}: {rel}')
+ if re.search(r'[\u2013\u2014]',text) or re.search(r"\b(don't|doesn't|isn't|it's|can't|won't|you're|that's)\b",text,re.I):seo4_errors.append(f'SEO-4 dash or contraction: {rel}')
+ if now.count('<h1')!=1:seo4_errors.append(f'SEO-4 H1 count: {rel}')
+ if 'adsbygoogle.js' not in now:seo4_errors.append(f'SEO-4 ads loader missing: {rel}')
+ old=subprocess.check_output(['git','show',baseline+':'+rel],cwd=r,text=True)
+ for pat in [r'<title>.*?</title>',r'<link\b[^>]*rel="canonical"[^>]*>',r'<meta\b[^>]*name="description"[^>]*>',r'<meta\b[^>]*name="robots"[^>]*>']:
+  if re.findall(pat,old,re.S)!=re.findall(pat,now,re.S):seo4_errors.append(f'SEO-4 head changed ({pat[:12]}): {rel}')
+ for typ,code in re.findall(r'<script([^>]*)>(.*?)</script>',now,re.S):
+  if 'ld+json' in typ:
+   ld=json.loads(code)
+   if ld.get('@type')=='FAQPage':
+    for q in ld['mainEntity']:
+     if q['acceptedAnswer']['text'] not in unescape(now).replace('</p>','').replace('<p>',''):seo4_errors.append(f'SEO-4 FAQ schema differs from page text: {rel}')
+ for _,to in entry['replace']:
+  if to not in now:seo4_errors.append(f'SEO-4 rewrite missing: {rel}')
+assert not seo4_errors,seo4_errors[:10]
+a=digest();subprocess.check_output(['node','scripts/site-seo-4.mjs'],cwd=r,text=True);assert a==digest()
+print(f'PASS seo-4: {len(seo4)} variant pages have one unique block, same head, schema in step with the text; repeat run changes nothing')
 print('All static checks passed. HTTP/browser/layout not tested by this script.')
