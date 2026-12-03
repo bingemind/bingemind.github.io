@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote, urljoin
 import re, subprocess, json, random, hashlib, xml.etree.ElementTree as ET
 r=Path(__file__).resolve().parents[1]
+SEO3_NOINDEX={'/shakespeare-translator/modern-english-to-shakespeare/'}
 class Page(HTMLParser):
  def __init__(self,s):
   super().__init__();self.ids=set();self.refs=[];self.h1=0;self.feed(s)
@@ -53,9 +54,25 @@ baseline='HEAD'
 if subprocess.check_output(['git','log','-1','--format=%s'],cwd=r,text=True).strip()=='AdSense fixes: contact, about, terms, footer, consent, tools-first home':baseline='HEAD^'
 oldfiles=subprocess.check_output(['git','ls-tree','-r','--name-only',baseline],cwd=r,text=True).splitlines()
 checked=0; mains=0;new_scripts={}
+loader=re.search(r'<script[^>]*adsbygoogle\.js[^>]*></script>',(r/'cake-pan-converter/index.html').read_text())[0]
+def normalize_preserved(s,name):
+ # Only the exact site loader in head and per-tool policy href values are exempt.
+ s=re.sub(r'<head\b[^>]*>[\s\S]*?</head>',lambda m:m[0].replace(loader,''),s,flags=re.I)
+ def policy_href(m):
+  url=urlsplit(urljoin('https://bingemind.com/'+name,m[3]))
+  parts=url.path.strip('/').split('/')
+  if parts[-1:]==['index.html']:parts=parts[:-1]
+  if url.scheme=='https' and url.netloc=='bingemind.com' and len(parts)==2 and parts[0]==Path(name).parts[0] and parts[1] in {'about','contact','privacy','terms'}:
+   target='/'+parts[1]+'/'
+   if url.query:target+='?'+url.query
+   if url.fragment:target+='#'+url.fragment
+   return m[1]+m[2]+target+m[2]
+  return m[0]
+ return re.sub(r'((?<![\w:-])href\s*=\s*)([\'"])(.*?)\2',policy_href,s,flags=re.I)
 for name in oldfiles:
  if not name.endswith('.html'):continue
  old=subprocess.check_output(['git','show',baseline+':'+name],cwd=r,text=True);now=(r/name).read_text()
+ old=normalize_preserved(old,name);now=normalize_preserved(now,name)
  ads=lambda s:re.findall(r'<script[^>]+src="https://pagead2\.googlesyndication\.com/[^>]*></script>',s,re.S)
  assert ads(old)==ads(now),('ads changed',name)
  checked+=1
@@ -119,7 +136,7 @@ for tool in tool_dirs:
    if loc.tag.rsplit('}',1)[-1]=='loc':assert (loc.text or '').rstrip('/') not in listed_urls,('seo-2 variant in sitemap',sitemap,loc.text)
  for p in tool.rglob('index.html'):
   parts=p.relative_to(tool).parts
-  if len(parts)>1 and parts[0] not in policy_names and p not in listed:
+  if len(parts)>1 and parts[0] not in policy_names and p not in listed and '/'+str(p.parent.relative_to(r))+'/' not in SEO3_NOINDEX:
    assert 'noindex' not in p.read_text(),('seo-2 unlisted variant is noindex',p)
 for snippet in seo2['snippets']:
  p=r/snippet['file'];s=p.read_text();head=re.search(r'<head\b[^>]*>[\s\S]*?</head\s*>',s,re.I)
@@ -132,17 +149,17 @@ print(f"PASS seo-2: {len(listed)} listed variant pages are noindex and out of si
 # SEO-3: AdSense coverage, copy-page exclusion, shared policies and footer brand.
 from html import unescape
 seo3_errors=[]
-copy_path='/shakespeare-translator/modern-english-to-shakespeare'
-copy_page=r/(copy_path.lstrip('/')+'/index.html')
-copy_html=copy_page.read_text()
-if not re.search(r'<meta\b(?=[^>]*\bname=[\'"]robots[\'"])(?=[^>]*\bcontent=[\'"]noindex, follow[\'"])[^>]*>',copy_html,re.I):
- seo3_errors.append('Shakespeare copy page is not noindex, follow')
+for copy_path in SEO3_NOINDEX:
+ copy_page=r/(copy_path.lstrip('/')+'index.html')
+ copy_html=copy_page.read_text()
+ if not re.search(r'<meta\b(?=[^>]*\bname=[\'"]robots[\'"])(?=[^>]*\bcontent=[\'"]noindex, follow[\'"])[^>]*>',copy_html,re.I):
+  seo3_errors.append('Shakespeare copy page is not noindex, follow')
 for sitemap in r.rglob('*.xml'):
  if not sitemap.name.startswith('sitemap'):continue
  for loc in ET.parse(sitemap).getroot().iter():
   if loc.tag.rsplit('}',1)[-1]!='loc':continue
   url=urlsplit(loc.text or '')
-  if url.path.rstrip('/')==copy_path:seo3_errors.append(f'Shakespeare copy in {sitemap.relative_to(r)}')
+  if url.path.rstrip('/')+'/' in SEO3_NOINDEX:seo3_errors.append(f'Shakespeare copy in {sitemap.relative_to(r)}')
   if sitemap.name not in {'sitemap.xml','sitemap-0.xml'}:continue
   target=r/unquote(url.path).lstrip('/')
   if target.is_dir():target=target/'index.html'

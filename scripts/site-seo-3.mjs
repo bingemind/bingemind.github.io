@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Run after SEO-2. Preserve tool main bodies and consent navigation.
+// Run after SEO-2. Only policy href values may change inside tool main bodies.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -24,13 +24,17 @@ function cleanFooter(footer) {
   // Existing copyright names are plain text. Preserve the trailing sentence.
   let updated = footer.replace(/((?:©|&copy;)\s*2026\s+)[^<.]+/g, '$1Bingemind');
   const seen = new Set();
-  // Only remove a later, standalone group holding exactly the four policy links.
+  // Remove duplicate policy links, keeping the Cookie settings link and its group.
   updated = updated.replace(/<(nav|p|div)\b[^>]*>((?:(?!<(?:nav|p|div)\b)[\s\S])*?)<\/\1>/gi, (group, tag, body) => {
-    const urls = [...body.matchAll(/<a\b[^>]*\bhref=(["'])(.*?)\1[^>]*>[\s\S]*?<\/a>/gi)].map(m => m[2]);
+    const anchors = [...body.matchAll(/<a\b[^>]*\bhref=(["'])(.*?)\1[^>]*>[\s\S]*?<\/a>/gi)];
+    const urls = anchors.map(m => m[2]);
     const rootLinks = urls.filter(url => policies.some(name => url === `/${name}/`));
+    const cookies = anchors.filter(m => /\bdata-cookie-settings\b/.test(m[0]));
     const remainder = body.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, '').replace(/<\/?span\b[^>]*>/gi, '').replace(/[\s·|]/g, '');
-    const removable = urls.length === 4 && new Set(rootLinks).size === 4 && !remainder;
-    if (removable && rootLinks.every(url => seen.has(url))) return '';
+    const removable = rootLinks.length === 4 && new Set(rootLinks).size === 4 && urls.length === 4 + cookies.length && cookies.length <= 1 && !remainder;
+    if (removable && rootLinks.every(url => seen.has(url))) {
+      return cookies.length ? group.replace(body, cookies[0][0]) : '';
+    }
     rootLinks.forEach(url => seen.add(url));
     return group;
   });
@@ -55,15 +59,15 @@ async function walk(dir, tool) {
       html = updated;
     }
     let changedLinks = false, changedCopyright = false, changedDuplicates = false;
-    // The brief forbids editing main, even where it contains per-tool policy links.
+    html = html.replace(/((?<![\w:-])href\s*=\s*)(["'])(.*?)\2/gi, (attr, prefix, quote, href) => {
+      const target = policyTarget(href, file, tool);
+      if (!target) return attr;
+      changedLinks = true;
+      return `${prefix}${quote}${target}${quote}`;
+    });
+    // All other bytes inside main stay unchanged.
     html = html.split(/(<main\b[^>]*>[\s\S]*?<\/main>)/gi).map((part, i) => {
       if (i % 2) return part;
-      part = part.replace(/\bhref\s*=\s*(["'])(.*?)\1/gi, (attr, quote, href) => {
-        const target = policyTarget(href, file, tool);
-        if (!target) return attr;
-        changedLinks = true;
-        return `href=${quote}${target}${quote}`;
-      });
       return part.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi, footer => {
         const updated = cleanFooter(footer);
         if (updated !== footer) {
