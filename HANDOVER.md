@@ -1,5 +1,12 @@
 # Bingemind static site handover
 
+## 2026-12-03: SEO-3 (local only)
+- Added the recursive Galactic AdSense loader, Shakespeare copy noindex and sitemap removal, supplied home text, root policy links outside tool main bodies, and Bingemind copyrights.
+- Script counts: adsense 7, noindex 1, policy links 393 files, copyright 378 files, duplicate sets 0 files. Repeat run: all zeros; all file hashes and modification times unchanged.
+- Consent: 13 passed. All 397 tool main bodies unchanged. check-site.py fails: existing loader-preservation and SEO-2 assertions conflict with SEO-3; protected main policy links also fail the new check. Duplicate groups include Cookie settings and remain. Full survey and exceptions: uncommitted REPORT.md.
+- Next: reconcile the brief and checks before release; review the remaining main links and duplicate navigation.
+- Not pushed. Owner approves before push.
+
 ## 2026-11-16: SEO-2 (local only)
 - Added the SEO-2 data, post-processing script and static checks after syncing `origin/main` at `40a16bc`. Set 32 variants to noindex, removed their sitemap entries and updated metadata on 3 tool pages. All content after `</head>` stays unchanged.
 - Script counts: run 1 set noindex on 32 pages, removed 32 sitemap URLs and updated snippets in 3 files; run 2 printed 0, 0, 0 and left all file hashes and modification times unchanged.
@@ -26,6 +33,7 @@
 - Release step: run node scripts/site-footer.mjs after copying tool builds
   Then run node scripts/site-seo.mjs (noindex per-tool policy pages, tool sitemaps, shared top menu).
   Then run node scripts/site-seo-2.mjs (noindex 32 zero-impression variant pages, 3 tool snippets).
+  Then run node scripts/site-seo-3.mjs (AdSense on all pages, Shakespeare copy noindex, one brand in tool footers).
 - Checks: `node scripts/check-consent.mjs` passes 10 isolated logic checks; `python3 scripts/check-site.py` passes links, metadata, preservation and repeat-run checks. The preservation check compares with the preceding commit when this handover is the current HEAD. No packages needed.
 - Independent static review completed. Four findings fixed and rechecked. HTTP preview, browser interaction, phone overflow, tap measurements and desktop/phone screenshots remain blocked by this session's sandbox. No screenshot exists yet. Do not release before those checks and the owner's home-page preview.
 - Report: `../briefs/adsense-fixes-2026-11-12-REPORT.md`. No push or deployment. No changes in `../sites/` or the root assembly helpers. A full assembly regenerates `/tools/`; preserve its new Contact nav link when reconciling the hub generator before a later release.

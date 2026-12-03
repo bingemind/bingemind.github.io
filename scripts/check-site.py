@@ -129,4 +129,41 @@ for snippet in seo2['snippets']:
   assert new in head[0] and old not in head[0],('seo-2 snippet mismatch',p,old)
  assert 'noindex' not in s,('seo-2 main tool is noindex',p)
 print(f"PASS seo-2: {len(listed)} listed variant pages are noindex and out of sitemaps; {len(seo2['snippets'])} snippets updated")
+# SEO-3: AdSense coverage, copy-page exclusion, shared policies and footer brand.
+from html import unescape
+seo3_errors=[]
+copy_path='/shakespeare-translator/modern-english-to-shakespeare'
+copy_page=r/(copy_path.lstrip('/')+'/index.html')
+copy_html=copy_page.read_text()
+if not re.search(r'<meta\b(?=[^>]*\bname=[\'"]robots[\'"])(?=[^>]*\bcontent=[\'"]noindex, follow[\'"])[^>]*>',copy_html,re.I):
+ seo3_errors.append('Shakespeare copy page is not noindex, follow')
+for sitemap in r.rglob('*.xml'):
+ if not sitemap.name.startswith('sitemap'):continue
+ for loc in ET.parse(sitemap).getroot().iter():
+  if loc.tag.rsplit('}',1)[-1]!='loc':continue
+  url=urlsplit(loc.text or '')
+  if url.path.rstrip('/')==copy_path:seo3_errors.append(f'Shakespeare copy in {sitemap.relative_to(r)}')
+  if sitemap.name not in {'sitemap.xml','sitemap-0.xml'}:continue
+  target=r/unquote(url.path).lstrip('/')
+  if target.is_dir():target=target/'index.html'
+  if target.name=='index.html' and (not target.is_file() or 'adsbygoogle.js' not in target.read_text()):
+   seo3_errors.append(f'Missing sitemap AdSense loader: {url.path}')
+tool_names={tool.name for tool in tool_dirs}
+for tool in tool_dirs:
+ for p in tool.rglob('*.html'):
+  s=p.read_text()
+  for href in re.findall(r'\bhref\s*=\s*[\'"]([^\'"]*)[\'"]',s,re.I):
+   url=urlsplit(urljoin('https://bingemind.com/'+str(p.relative_to(r)),unescape(href)))
+   parts=url.path.strip('/').split('/')
+   if parts[-1:] == ['index.html']:parts=parts[:-1]
+   if url.hostname=='bingemind.com' and len(parts)==2 and parts[0] in tool_names and parts[1] in policy_names:
+    seo3_errors.append(f'Per-tool policy link: {p.relative_to(r)}: {href}')
+  for footer in re.findall(r'<footer\b[^>]*>[\s\S]*?</footer>',s,re.I):
+   visible=' '.join(unescape(re.sub(r'<[^>]*>','',footer)).split())
+   if any(not re.match(r'2026 Bingemind\b',part.lstrip()) for part in visible.split('©')[1:]):seo3_errors.append(f'Footer brand: {p.relative_to(r)}')
+home=(r/'index.html').read_text()
+if not re.search(r'<h2\b[^>]*>Why Bingemind</h2>',home) or 'href="/contact/"' not in home:
+ seo3_errors.append('Home heading or contact link missing')
+assert not seo3_errors,seo3_errors
+print('PASS seo-3: sitemap AdSense loaders, Shakespeare noindex, root policy links, Bingemind copyrights and home text')
 print('All static checks passed. HTTP/browser/layout not tested by this script.')
