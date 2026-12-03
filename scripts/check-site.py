@@ -169,7 +169,7 @@ tool_names={tool.name for tool in tool_dirs}
 for tool in tool_dirs:
  for p in tool.rglob('*.html'):
   s=p.read_text()
-  for href in re.findall(r'\bhref\s*=\s*[\'"]([^\'"]*)[\'"]',s,re.I):
+  for href in [h for tag in re.findall(r'<a\b[^>]*>',s,re.I) for h in re.findall(r'\bhref\s*=\s*[\'"]([^\'"]*)[\'"]',tag,re.I) if not h.startswith('#')]:
    url=urlsplit(urljoin('https://bingemind.com/'+str(p.relative_to(r)),unescape(href)))
    parts=url.path.strip('/').split('/')
    if parts[-1:] == ['index.html']:parts=parts[:-1]
@@ -183,4 +183,17 @@ if not re.search(r'<h2\b[^>]*>Why Bingemind</h2>',home) or 'href="/contact/"' no
  seo3_errors.append('Home heading or contact link missing')
 assert not seo3_errors,seo3_errors
 print('PASS seo-3: sitemap AdSense loaders, Shakespeare noindex, root policy links, Bingemind copyrights and home text')
+# SEO-3c: canonical links and in-page "#" links stay as at 9c89630.
+seo3c=[]
+canon_re=re.compile(r'<link\b[^>]*\brel=["\']canonical["\'][^>]*>',re.I)
+for p in r.rglob('*.html'):
+  if '.git' in p.parts or 'node_modules' in p.parts:continue
+  rel=str(p.relative_to(r))
+  old=subprocess.run(['git','show','9c89630:'+rel],cwd=r,capture_output=True,text=True)
+  if old.returncode:continue
+  new=p.read_text()
+  if canon_re.findall(old.stdout)!=canon_re.findall(new):seo3c.append(f'Canonical changed: {rel}')
+  if re.findall(r'<a\b[^>]*\bhref=["\'](#[^"\']*)',old.stdout,re.I)!=[h for h in re.findall(r'<a\b[^>]*\bhref=["\']([^"\']*)',new,re.I) if h.startswith('#')]:seo3c.append(f'In-page link changed: {rel}')
+assert not seo3c,seo3c[:10]
+print('PASS seo-3c: canonical links and in-page # links match 9c89630')
 print('All static checks passed. HTTP/browser/layout not tested by this script.')

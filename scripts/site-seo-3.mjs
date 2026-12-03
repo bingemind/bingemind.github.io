@@ -59,12 +59,14 @@ async function walk(dir, tool) {
       html = updated;
     }
     let changedLinks = false, changedCopyright = false, changedDuplicates = false;
-    html = html.replace(/((?<![\w:-])href\s*=\s*)(["'])(.*?)\2/gi, (attr, prefix, quote, href) => {
+    // Only <a href> values change. In-page "#..." links and <link> tags stay as they are.
+    html = html.replace(/<a\b[^>]*>/gi, tag => tag.replace(/((?<![\w:-])href\s*=\s*)(["'])(.*?)\2/i, (attr, prefix, quote, href) => {
+      if (href.trim().startsWith('#')) return attr;
       const target = policyTarget(href, file, tool);
       if (!target) return attr;
       changedLinks = true;
       return `${prefix}${quote}${target}${quote}`;
-    });
+    }));
     // All other bytes inside main stay unchanged.
     html = html.split(/(<main\b[^>]*>[\s\S]*?<\/main>)/gi).map((part, i) => {
       if (i % 2) return part;
