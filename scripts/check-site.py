@@ -52,8 +52,12 @@ index=ET.parse(r/'sitemap-index.xml');assert any(n.find('s:loc',ns).text=='https
 print('PASS new pages: one H1, indexable, canonical, root sitemap and index')
 baseline='HEAD'
 if subprocess.check_output(['git','log','-1','--format=%s'],cwd=r,text=True).strip()=='AdSense fixes: contact, about, terms, footer, consent, tools-first home':baseline='HEAD^'
-if subprocess.check_output(['git','log','-1','--format=%s'],cwd=r,text=True).startswith('SEO-4'):baseline='HEAD^'
-# SEO-4 rewrites text in the listed variant pages on purpose. Their main bodies are checked in the SEO-4 section below.
+if subprocess.check_output(['git','log','-1','--format=%s'],cwd=r,text=True).startswith('SEO-4'):
+ # Compare with the parent of the first SEO-4 commit, so SEO-4b and later fixes are checked against the same baseline.
+ first=subprocess.check_output(['git','log','--format=%H','--grep=^SEO-4','--reverse'],cwd=r,text=True).split()[0]
+ baseline=first+'^'
+# SEO-4 rewrites text in the listed variant pages on purpose. Their main bodies are compared after removing the SEO-4 block and undoing the listed replacements.
+# Commits whose subject starts with SEO-4 are compared with the parent of the first one.
 seo4=json.loads((r/'scripts/seo-4.json').read_text()) if (r/'scripts/seo-4.json').is_file() else {}
 seo4_files={u.strip('/')+'/index.html' for u in seo4}
 oldfiles=subprocess.check_output(['git','ls-tree','-r','--name-only',baseline],cwd=r,text=True).splitlines()
@@ -82,7 +86,17 @@ for name in oldfiles:
  checked+=1
  if len(Path(name).parts)>1 and Path(name).parts[0] not in ['tools','abhishek-mishra','privacy','about','contact','terms','services']:
   getmain=lambda s:re.search(r'<main\b.*?</main>',s,re.S)[0]
-  if name in seo4_files:continue
+  if name in seo4_files:
+   # Listed pages may differ from baseline only by the SEO-4 block and the replacements in scripts/seo-4.json.
+   e=seo4['/'+name[:-len('index.html')]]
+   rest=re.sub(r'<!-- bm-seo4 v1 -->.*?<!-- /bm-seo4 -->','',now,flags=re.S)
+   for before_text,after_text in e['replace']:
+    if after_text:rest=rest.replace(after_text,before_text)
+   oldm=old
+   for before_text,after_text in e['replace']:
+    if not after_text:oldm=oldm.replace(before_text,'')
+   assert getmain(oldm)==getmain(rest),('tool content changed',name)
+   mains+=1;continue
   assert getmain(old)==getmain(now),('tool content changed',name);mains+=1
 for p in pages:
  for typ,code in re.findall(r'<script([^>]*)>(.*?)</script>',p.read_text(),re.S):

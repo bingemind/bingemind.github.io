@@ -1,11 +1,11 @@
 {
  "/barbell-plate-calculator/95-lb-barbell-plates/": {
   "anchor": "<h2>Questions about",
-  "html": "<!-- bm-seo4 v1 --><h2>Loading 95 lb without mix-ups</h2><p>One 25 lb plate goes on each sleeve. The sum is 45 + 25 + 25 = 95 lb.</p><p>A common slip at this weight is a 35 lb plate where a 25 lb plate belongs. Home sets often hold both, and the two look alike. With 35 lb plates on both sides the bar holds 45 + 35 + 35 = 115 lb, which is 20 lb more than you planned. Read the number on the face of each plate before it goes on.</p><p>The empty bar is nearly half of this load, so small steps work well. One simple ramp is the empty bar for 8 reps, then 65 lb (10 a side) for 5 reps, then 75 lb (10 + 5 a side) for 3 reps, then 95 lb.</p><p>For the next small jump, add one 2.5 lb plate to each side. The bar then holds 45 + 2 x (25 + 2.5) = 100 lb.</p><p>In numbers, the 45 lb bar is 47% of this load. The 2 plates add 50 lb. To unload, take the plates off in the reverse order on each side: 25.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>Loading 95 lb without mix-ups</h2><p>One 25 lb plate goes on each sleeve. The sum is 45 + 25 + 25 = 95 lb.</p><p>A common slip at this weight is a 35 lb plate where a 25 lb plate belongs. Home sets often hold both, and the two look alike. With 35 lb plates on both sides the bar holds 45 + 35 + 35 = 115 lb, which is 20 lb more than you planned. Read the number on the face of each plate before it goes on.</p><p>For the next small jump, add one 2.5 lb plate to each side. The bar then holds 45 + 2 x (25 + 2.5) = 100 lb.</p><p>In kilograms, 95 lb is 43.1 kg. With a 20 kg bar, the nearest 2.5 kg steps are 42.5 kg (93.7 lb) and 45 kg (99.2 lb).</p><p>The bar is 47% of this load. Bars differ by maker, so a bar that weighs 2 lb more than its label moves the total by about 2%.</p><!-- /bm-seo4 -->",
   "replace": [
    [
     "<p>Your gym may use a different bar or may not own every plate. This table shows what changes.</p>",
-    "<p>On a 35 lb bar, 95 lb needs 30 lb a side (25 x 1, 5 x 1). Counting a pair of 1 lb collars, the bar reads 97 lb, 2 lb over.</p>"
+    "<p>On a 35 lb bar, 95 lb needs 30 lb a side (25 x 1, 5 x 1). On the 45 lb bar, a pair of 1 lb collars makes the total read 97 lb, 2 lb over.</p>"
    ],
    [
     "<p>This ramp uses a 45 lb bar and the commercial gym plate set. Each warm-up is rounded to 5 lb, then to a load those plates can make. Change the percents in the calculator above to build your own ramp.</p>",
@@ -27,11 +27,11 @@
  },
  "/barbell-plate-calculator/135-lb-barbell-plates/": {
   "anchor": "<h2>Questions about",
-  "html": "<!-- bm-seo4 v1 --><h2>From the empty bar to 135 lb, and what it means in kilograms</h2><p>Slide one 45 lb plate onto each sleeve, hard against the shoulder, then fit the collar. The sum is 45 + 45 + 45 = 135 lb.</p><p>A ramp with three jumps: empty bar for 10 reps, 95 lb (25 a side) for 5, 115 lb (25 + 10 a side) for 3, then 135 lb. The last jump is 20 lb. At the rack that means taking off the 25 lb and 10 lb plates and putting on a 45 lb plate each side.</p><p>If you train in kilograms, 135 lb is 61.2 kg. A 60 kg load is 132.3 lb, so it is 2.7 lb lighter. The next step up, 62.5 kg, is 137.8 lb. Do not treat 60 kg and 135 lb as the same weight in a training log.</p><p>Above 135 lb, the smallest jump is a pair of 2.5 lb plates. That gives 140 lb. A pair of 5 lb plates gives 145 lb.</p><p>In numbers, the 45 lb bar is 33% of this load. The 2 plates add 90 lb. To unload, take the plates off in the reverse order on each side: 45.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>135 lb in kilograms, and the next steps up</h2><p>Slide one 45 lb plate onto each sleeve, hard against the shoulder, then fit the collar. The sum is 45 + 45 + 45 = 135 lb.</p><p>If you train in kilograms, 135 lb is 61.2 kg. A 60 kg load is 132.3 lb, so it is 2.7 lb lighter. The next step up, 62.5 kg, is 137.8 lb. Do not treat 60 kg and 135 lb as the same weight in a training log.</p><p>Above 135 lb, the smallest jump is a pair of 2.5 lb plates. That gives 140 lb. A pair of 5 lb plates gives 145 lb.</p><p>Check that both plates match before you step away. Two 45 lb plates add 90 lb, so a 25 lb plate on one side in place of a 45 lb plate leaves that side 20 lb light.</p><!-- /bm-seo4 -->",
   "replace": [
    [
     "<p>Your gym may use a different bar or may not own every plate. This table shows what changes.</p>",
-    "<p>On a 35 lb bar, 135 lb needs 50 lb a side (45 x 1, 5 x 1). Counting a pair of 1 lb collars, the bar reads 137 lb, 2 lb over.</p>"
+    "<p>On a 35 lb bar, 135 lb needs 50 lb a side (45 x 1, 5 x 1). On the 45 lb bar, a pair of 1 lb collars makes the total read 137 lb, 2 lb over.</p>"
    ],
    [
     "<p>This ramp uses a 45 lb bar and the commercial gym plate set. Each warm-up is rounded to 5 lb, then to a load those plates can make. Change the percents in the calculator above to build your own ramp.</p>",
@@ -53,11 +53,11 @@
  },
  "/barbell-plate-calculator/185-lb-barbell-plates/": {
   "anchor": "<h2>Questions about",
-  "html": "<!-- bm-seo4 v1 --><h2>The plate and a quarter, step by step</h2><p>Load the 45 lb plate first and the 25 lb plate second. The sum is 45 + 2 x (45 + 25) = 185 lb. Count the plates when you finish: two on each side, four in all.</p><p>This is 37% more than 135 lb, so most people add steps on the way. Try 135 lb (45 a side) for 5 reps, 165 lb (45 + 10 + 5 a side) for 3 reps, then 185 lb. Going from 165 lb to 185 lb means taking off the 10 lb and 5 lb plates and putting on a 25 lb plate. Each side gains 10 lb, so the bar gains 20 lb.</p><p>For a half step, add a 5 lb plate on each side. That gives 45 + 2 x (45 + 25 + 5) = 195 lb.</p><p>In numbers, the 45 lb bar is 24% of this load. The 4 plates add 140 lb. To unload, take the plates off in the reverse order on each side: 25, then 45.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>Two plates a side for 185 lb</h2><p>Load the 45 lb plate first and the 25 lb plate second. The sum is 45 + 2 x (45 + 25) = 185 lb. Count the plates when you finish: two on each side, four in all, which add 140 lb or about 63.5 kg.</p><p>This is 37% more than 135 lb, a large jump to make in one go. For a half step, add a 5 lb plate on each side. That gives 45 + 2 x (45 + 25 + 5) = 195 lb.</p><p>In kilograms, 185 lb is 83.9 kg. The nearest 2.5 kg step is 85 kg, which is 187.4 lb, or 2.4 lb heavier.</p><p>To unload, take the 25 lb plate off first and the 45 lb plate second, one side and then the other.</p><!-- /bm-seo4 -->",
   "replace": [
    [
     "<p>Your gym may use a different bar or may not own every plate. This table shows what changes.</p>",
-    "<p>On a 35 lb bar, 185 lb needs 75 lb a side (45 x 1, 25 x 1, 5 x 1). Counting a pair of 1 lb collars, the bar reads 187 lb, 2 lb over.</p>"
+    "<p>On a 35 lb bar, 185 lb needs 75 lb a side (45 x 1, 25 x 1, 5 x 1). On the 45 lb bar, a pair of 1 lb collars makes the total read 187 lb, 2 lb over.</p>"
    ],
    [
     "<p>This ramp uses a 45 lb bar and the commercial gym plate set. Each warm-up is rounded to 5 lb, then to a load those plates can make. Change the percents in the calculator above to build your own ramp.</p>",
@@ -79,11 +79,11 @@
  },
  "/barbell-plate-calculator/225-lb-barbell-plates/": {
   "anchor": "<h2>Questions about",
-  "html": "<!-- bm-seo4 v1 --><h2>Reaching 225 lb one plate change at a time</h2><p>The ramp above spreads the work over three percentages. Another way is to change one plate at a time, so you handle few plates and stay close to the rack. Start with the empty bar. Add one 45 lb plate a side for 135 lb. Add a 25 lb plate a side for 185 lb. Add a 10 lb plate a side for 205 lb. For 225 lb, take off the 25 lb and 10 lb plates and put a second 45 lb plate in their place.</p><p>Each side then holds 45 + 45 = 90 lb, so the total is 45 + 90 + 90 = 225 lb.</p><p>A gym with kilogram plates will not give you 225 lb. Two 20 kg plates on each side of a 20 kg bar make 100 kg, or 220.5 lb. That is 4.5 lb under 225 lb, even though the stack looks the same.</p><p>In numbers, the 45 lb bar is 20% of this load. The 4 plates add 180 lb. To unload, take the plates off in the reverse order on each side: 45, then 45.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>Two plates a side, and a kilogram trap</h2><p>Each side holds 45 + 45 = 90 lb, so the total is 45 + 90 + 90 = 225 lb. That is four plates on the bar.</p><p>A gym with kilogram plates will not give you 225 lb. Two 20 kg plates on each side of a 20 kg bar make 100 kg, or 220.5 lb. That is 4.5 lb under 225 lb, even though the stack looks the same.</p><p>Load one plate on the left, then one on the right, and repeat. If both plates go on one side first, the bar leans until the other side catches up.</p><p>The next small jumps are 230 lb with a 2.5 lb plate on each side and 235 lb with a 5 lb plate on each side.</p><!-- /bm-seo4 -->",
   "replace": [
    [
     "<p>Your gym may use a different bar or may not own every plate. This table shows what changes.</p>",
-    "<p>On a 35 lb bar, 225 lb needs 95 lb a side (45 x 2, 5 x 1). Counting a pair of 1 lb collars, the bar reads 227 lb, 2 lb over.</p>"
+    "<p>On a 35 lb bar, 225 lb needs 95 lb a side (45 x 2, 5 x 1). On the 45 lb bar, a pair of 1 lb collars makes the total read 227 lb, 2 lb over.</p>"
    ],
    [
     "<p>This ramp uses a 45 lb bar and the commercial gym plate set. Each warm-up is rounded to 5 lb, then to a load those plates can make. Change the percents in the calculator above to build your own ramp.</p>",
@@ -105,11 +105,11 @@
  },
  "/barbell-plate-calculator/315-lb-barbell-plates/": {
   "anchor": "<h2>Questions about",
-  "html": "<!-- bm-seo4 v1 --><h2>Loading six plates for 315 lb</h2><p>Three 45 lb plates go on each sleeve. The plates alone weigh 6 x 45 = 270 lb. The bar adds 45 lb, so the total is 315 lb. That is 142.9 kg.</p><p>Load the two sides in turn. Put one plate on the left, then one on the right, and repeat. If you put all three on one side first, the bar can tip, and the unloaded sleeve swings up.</p><p>A ramp for a heavy top set: 135 lb for 5 reps, 225 lb (45 + 45 a side) for 3, 275 lb (45 + 45 + 25 a side) for 2, 295 lb (45 + 45 + 25 + 10 a side) for 1, then 315 lb. The final jump from 295 lb to 315 lb takes off the 25 lb and 10 lb plates and adds a 45 lb plate on each side.</p><p>The next jump is 320 lb, which is a 2.5 lb plate on each side.</p><p>In numbers, the 45 lb bar is 14% of this load. The 6 plates add 270 lb. To unload, take the plates off in the reverse order on each side: 45, then 45, then 45.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>Loading six plates for 315 lb</h2><p>Three 45 lb plates go on each sleeve. The plates alone weigh 6 x 45 = 270 lb. The bar adds 45 lb, so the total is 315 lb. That is 142.9 kg, made of 122.5 kg of plates and a 20.4 kg bar.</p><p>Load the two sides in turn. Put one plate on the left, then one on the right, and repeat. If you put all three on one side first, the bar can tip, and the unloaded sleeve swings up.</p><p>The next jump is 320 lb, which is a 2.5 lb plate on each side.</p><p>In kilograms, 315 lb sits between 140 kg (308.6 lb) and 145 kg (319.7 lb). Neither is a match, so a kilogram gym will not give you this exact load.</p><!-- /bm-seo4 -->",
   "replace": [
    [
     "<p>Your gym may use a different bar or may not own every plate. This table shows what changes.</p>",
-    "<p>On a 35 lb bar, 315 lb needs 140 lb a side (45 x 3, 5 x 1). Counting a pair of 1 lb collars, the bar reads 317 lb, 2 lb over.</p>"
+    "<p>On a 35 lb bar, 315 lb needs 140 lb a side (45 x 3, 5 x 1). On the 45 lb bar, a pair of 1 lb collars makes the total read 317 lb, 2 lb over.</p>"
    ],
    [
     "<p>This ramp uses a 45 lb bar and the commercial gym plate set. Each warm-up is rounded to 5 lb, then to a load those plates can make. Change the percents in the calculator above to build your own ramp.</p>",
@@ -131,11 +131,11 @@
  },
  "/barbell-plate-calculator/405-lb-barbell-plates/": {
   "anchor": "<h2>Questions about",
-  "html": "<!-- bm-seo4 v1 --><h2>Eight plates: checks before a 405 lb lift</h2><p>Four 45 lb plates go on each sleeve. The plates weigh 8 x 45 = 360 lb. With the 45 lb bar the total is 405 lb. That is 183.7 kg.</p><p>Count each sleeve before you lift. A side with three plates and a side with four differ by 45 lb, which is enough to tip the bar.</p><p>Large jumps near the top can feel harsh, so keep the last step small. A ramp: 135 lb for 5 reps, 225 lb (45 + 45 a side) for 3, 315 lb (45 + 45 + 45 a side) for 2, 365 lb (45 + 45 + 45 + 25 a side) for 1, then 405 lb. Between 365 lb and 405 lb each side gains 20 lb, which is the 25 lb plate swapped for a 45 lb plate.</p><p>After 405 lb, a pair of 2.5 lb plates gives 410 lb.</p><p>In numbers, the 45 lb bar is 11% of this load. The 8 plates add 360 lb. To unload, take the plates off in the reverse order on each side: 45, then 45, then 45, then 45.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>Eight plates: checks before a 405 lb lift</h2><p>Four 45 lb plates go on each sleeve. The plates weigh 8 x 45 = 360 lb. With the 45 lb bar the total is 405 lb. That is 183.7 kg. Each 45 lb plate is about 20.4 kg, so the 8 plates weigh about 163.3 kg.</p><p>Count each sleeve before you lift. Each side should hold 4 x 45 = 180 lb. A side with three plates and a side with four differ by 45 lb, which is enough to tip the bar.</p><p>After 405 lb, a pair of 2.5 lb plates gives 410 lb.</p><p>In kilograms, the nearest round load is 185 kg, which is 407.9 lb, or 2.9 lb over 405 lb.</p><!-- /bm-seo4 -->",
   "replace": [
    [
     "<p>Your gym may use a different bar or may not own every plate. This table shows what changes.</p>",
-    "<p>On a 35 lb bar, 405 lb needs 185 lb a side (45 x 4, 5 x 1). Counting a pair of 1 lb collars, the bar reads 407 lb, 2 lb over.</p>"
+    "<p>On a 35 lb bar, 405 lb needs 185 lb a side (45 x 4, 5 x 1). On the 45 lb bar, a pair of 1 lb collars makes the total read 407 lb, 2 lb over.</p>"
    ],
    [
     "<p>This ramp uses a 45 lb bar and the commercial gym plate set. Each warm-up is rounded to 5 lb, then to a load those plates can make. Change the percents in the calculator above to build your own ramp.</p>",
@@ -157,11 +157,11 @@
  },
  "/barbell-plate-calculator/60-kg-barbell-plates/": {
   "anchor": "<h2>Questions about",
-  "html": "<!-- bm-seo4 v1 --><h2>Loading 60 kg and the smallest steps beyond it</h2><p>One 20 kg plate goes on each sleeve. The sum is 20 + 20 + 20 = 60 kg, or 132.3 lb.</p><p>A ramp with even jumps: the empty bar for 10 reps, 30 kg (5 a side) for 5, 40 kg (10 a side) for 3, 50 kg (15 a side) for 2, then 60 kg. Each jump adds 5 kg a side.</p><p>Competition collars weigh 2.5 kg each. If your plan says 60 kg and you load 20 kg a side with both collars on, the bar holds 20 + 2 x 20 + 2 x 2.5 = 65 kg. Count the collars, or leave them off the sum on purpose, and write down which one you used.</p><p>Small steps after 60 kg: a 1.25 kg plate on each side gives 62.5 kg. A 2.5 kg plate on each side gives 65 kg.</p><p>In numbers, the 20 kg bar is 33% of this load. The 2 plates add 40 kg. To unload, take the plates off in the reverse order on each side: 20.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>Loading 60 kg and the smallest steps beyond it</h2><p>One 20 kg plate goes on each sleeve. The sum is 20 + 20 + 20 = 60 kg, or 132.3 lb.</p><p>Competition collars weigh 2.5 kg each. If your plan says 60 kg and you load 20 kg a side with both collars on, the bar holds 20 + 2 x 20 + 2 x 2.5 = 65 kg. Count the collars, or leave them off the sum on purpose, and write down which one you used.</p><p>Small steps after 60 kg: a 1.25 kg plate on each side gives 62.5 kg. A 2.5 kg plate on each side gives 65 kg.</p><p>The bar is a third of this load, 20 of the 60 kg, so the two plates add only 40 kg.</p><!-- /bm-seo4 -->",
   "replace": [
    [
     "<p>Your gym may use a different bar or may not own every plate. This table shows what changes.</p>",
-    "<p>On a 15 kg bar, 60 kg needs 22.5 kg a side (20 x 1, 2.5 x 1). Count a pair of 2.5 kg collars in the total and it is still exact: 15 x 1, 2.5 x 1 plus a collar a side.</p>"
+    "<p>On a 15 kg bar, 60 kg needs 22.5 kg a side (20 x 1, 2.5 x 1). Add a pair of 2.5 kg collars to the 15 kg bar and the load is still exact with 20 kg a side, plus a collar on each side.</p>"
    ],
    [
     "<p>This ramp uses a 20 kg bar and the competition plate set. Each warm-up is rounded to 2.5 kg, then to a load those plates can make. Change the percents in the calculator above to build your own ramp.</p>",
@@ -183,11 +183,11 @@
  },
  "/barbell-plate-calculator/100-kg-barbell-plates/": {
   "anchor": "<h2>Questions about",
-  "html": "<!-- bm-seo4 v1 --><h2>Building 100 kg from the empty bar</h2><p>Each side holds 40 kg, so the sum is 20 + 40 + 40 = 100 kg. In pounds that is 220.5 lb. It is 4.5 lb lighter than the 225 lb load that many US lifters use as their round number.</p><p>A ramp for a top set: the empty bar for 8 reps, then 40 kg (10 a side) for 5, 60 kg (20 a side) for 3, 80 kg (25 + 5 a side) for 2, 90 kg (25 + 10 a side) for 1, then 100 kg. The last two jumps are 10 kg each, which is 5 kg more on each side.</p><p>Count the plates after loading. With 25 + 15 on each side you have four plates on the bar. With 20 + 20 you also have four. Both loads weigh the same. The only difference is the look, so pick one pair and use it on both sides.</p><p>Next steps: 102.5 kg with a 1.25 kg plate on each side, or 105 kg with a 2.5 kg plate on each side.</p><p>In numbers, the 20 kg bar is 20% of this load. The 4 plates add 80 kg. To unload, take the plates off in the reverse order on each side: 15, then 25.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>Two ways to make 40 kg a side</h2><p>Each side holds 40 kg, so the sum is 20 + 40 + 40 = 100 kg. In pounds that is 220.5 lb. It is 4.5 lb lighter than the 225 lb load that many US lifters use as their round number.</p><p>Count the plates after loading. With 25 + 15 on each side you have four plates on the bar. With 20 + 20 you also have four. Both loads weigh the same. The only difference is the look, so pick one pair and use it on both sides.</p><p>A third pair, 25 + 10 + 5, also makes 40 kg but needs three plates a side. Use it only if the others are missing.</p><p>Next steps: 102.5 kg with a 1.25 kg plate on each side, or 105 kg with a 2.5 kg plate on each side.</p><!-- /bm-seo4 -->",
   "replace": [
    [
     "<p>Your gym may use a different bar or may not own every plate. This table shows what changes.</p>",
-    "<p>On a 15 kg bar, 100 kg needs 42.5 kg a side (25 x 1, 15 x 1, 2.5 x 1). Count a pair of 2.5 kg collars in the total and it is still exact: 25 x 1, 10 x 1, 2.5 x 1 plus a collar a side.</p>"
+    "<p>On a 15 kg bar, 100 kg needs 42.5 kg a side (25 x 1, 15 x 1, 2.5 x 1). Add a pair of 2.5 kg collars to the 15 kg bar and the load is still exact with 25 + 15 kg a side, plus a collar on each side.</p>"
    ],
    [
     "<p>This ramp uses a 20 kg bar and the competition plate set. Each warm-up is rounded to 2.5 kg, then to a load those plates can make. Change the percents in the calculator above to build your own ramp.</p>",
@@ -209,11 +209,11 @@
  },
  "/barbell-plate-calculator/140-kg-barbell-plates/": {
   "anchor": "<h2>Questions about",
-  "html": "<!-- bm-seo4 v1 --><h2>Three plates a side for 140 kg</h2><p>Each side holds 60 kg, which is 25 + 25 + 10 with the plates in the tool. The sum is 20 + 120 = 140 kg, or 308.6 lb. Three 20 kg plates on each side give the same total.</p><p>A ramp in big steps, for a lifter with a lot of experience: 20 kg for 8 reps, then 60 kg (20 a side) for 5, 100 kg (25 + 15 a side) for 3, 120 kg (25 + 25 a side) for 2, 130 kg (25 + 25 + 5 a side) for 1, then 140 kg. Count the plates on each side before every set. A 5 kg plate from the last load can stay on by mistake.</p><p>At this weight the small plates matter only for the final jump. Adding a 1.25 kg plate on each side gives 142.5 kg. That is the closest kilogram load to 315 lb, which is 142.9 kg.</p><p>In numbers, the 20 kg bar is 14% of this load. The 6 plates add 120 kg. To unload, take the plates off in the reverse order on each side: 10, then 25, then 25.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>Three plates a side for 140 kg</h2><p>Each side holds 60 kg, which is 25 + 25 + 10 with the plates in the tool. The sum is 20 + 120 = 140 kg, or 308.6 lb. Three 20 kg plates on each side give the same total.</p><p>Count the plates on each side before every set. A 5 kg plate from the last load can stay on by mistake.</p><p>At this weight the small plates matter only for the final jump. Adding a 1.25 kg plate on each side gives 142.5 kg. That is the closest kilogram load to 315 lb, which is 142.9 kg.</p><p>Six plates sit on the bar: four 25 kg and two 10 kg, which weigh 4 x 25 + 2 x 10 = 120 kg.</p><!-- /bm-seo4 -->",
   "replace": [
    [
     "<p>Your gym may use a different bar or may not own every plate. This table shows what changes.</p>",
-    "<p>On a 15 kg bar, 140 kg needs 62.5 kg a side (25 x 2, 10 x 1, 2.5 x 1). Count a pair of 2.5 kg collars in the total and it is still exact: 25 x 2, 5 x 1, 2.5 x 1 plus a collar a side.</p>"
+    "<p>On a 15 kg bar, 140 kg needs 62.5 kg a side (25 x 2, 10 x 1, 2.5 x 1). Add a pair of 2.5 kg collars to the 15 kg bar and the load is still exact with 25 + 25 + 10 kg a side, plus a collar on each side.</p>"
    ],
    [
     "<p>This ramp uses a 20 kg bar and the competition plate set. Each warm-up is rounded to 2.5 kg, then to a load those plates can make. Change the percents in the calculator above to build your own ramp.</p>",
@@ -250,12 +250,12 @@
  },
  "/board-and-batten-calculator/board-and-batten-spacing-1x4-battens/": {
   "anchor": "<h2>Questions</h2>",
-  "html": "<!-- bm-seo4 v1 --><h2>A 10 ft wall with 1x4 battens</h2><p>Take a wall 120 inches wide and eight battens. With 1x4 battens (3 1/2 inches) the gap is (120 - 8 x 3 1/2) / 7 = 13 1/8 inches. With 1x3 battens (2 1/2 inches) the same count gives 14 5/16 inches. The wider batten costs you 1 1/8 inches in every gap.</p><p>The wood also covers more of the wall: 23.3% with 1x4 and 16.7% with 1x3. That is about 1.4 times as much, because 3 1/2 divided by 2 1/2 is 1.4.</p><p>The step from one batten middle to the next is 16 5/8 inches, and the first middle is 1 3/4 inches from the left edge. Eight battens on an 8 foot ceiling need eight 8 foot boards.</p><p>Seven 1x4 battens give 15 15/16 inches instead. The 1x3 gap of 14 5/16 inches falls between the seven and eight batten results, so choose whichever side looks better.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>A 10 ft wall with 1x4 battens</h2><p>Take a wall 120 inches wide and eight battens. With 1x4 battens (3 1/2 inches) the gap is (120 - 8 x 3 1/2) / 7 = 13 1/8 inches. With 1x3 battens (2 1/2 inches) the same count gives 14 5/16 inches. The wider batten costs you 1 1/8 inches in every gap.</p><p>The wood also covers more of the wall: 23.3% with 1x4 and 16.7% with 1x3. That is about 1.4 times as much, because 3 1/2 divided by 2 1/2 is 1.4.</p><p>From one batten middle to the next is 16 5/8 inches, and the first middle is 1 3/4 inches from the left edge. Eight battens on an 8 foot ceiling need eight 8 foot boards.</p><p>Seven 1x4 battens give 15 15/16 inches instead. The 1x3 gap of 14 5/16 inches falls between the seven and eight batten results, so choose whichever side looks better.</p><!-- /bm-seo4 -->",
   "replace": []
  },
  "/board-and-batten-calculator/board-and-batten-without-end-battens/": {
   "anchor": "<h2>Questions</h2>",
-  "html": "<!-- bm-seo4 v1 --><h2>Nine battens, with and without end battens</h2><p>On a 144 inch wall with nine 1x3 battens, a batten at each end gives gaps of 15 3/16 inches. With no end battens there are ten gaps, and each one is (144 - 22 1/2) / 10 = 12 1/8 inches. The gaps shrink by 3 1/16 inches.</p><p>The first batten has its left edge 12 1/8 inches from the corner. Its middle is 13 3/8 inches from the left edge. The last batten sits the same distance from the right edge, because both end gaps match.</p><p>Add one more batten, ten in all, and the gap becomes (144 - 25) / 11 = 10 13/16 inches.</p><p>A gap at the corner shows the wall under it. Paint the strip between the corner and the first batten in the same paint as the panels, or the eye will read it as a mistake.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>Nine battens, with and without end battens</h2><p>On a 144 inch wall with nine 1x3 battens, a batten at each end gives gaps of 15 3/16 inches. With no end battens there are ten gaps, and each one is (144 - 22 1/2) / 10 = 12 1/8 inches. The gaps shrink by about 3 inches.</p><p>The first batten has its left edge 12 1/8 inches from the corner. Its middle is 13 3/8 inches from the left edge. The last batten sits the same distance from the right edge, because both end gaps match.</p><p>Add one more batten, ten in all, and the gap becomes (144 - 25) / 11 = 10 13/16 inches.</p><p>A gap at the corner shows the wall under it. Paint the strip between the corner and the first batten in the same paint as the panels, or the eye will read it as a mistake.</p><!-- /bm-seo4 -->",
   "replace": []
  },
  "/board-and-batten-calculator/how-far-apart-board-and-batten/": {
@@ -270,12 +270,12 @@
  },
  "/board-and-batten-calculator/board-and-batten-accent-wall/": {
   "anchor": "<h2>Questions</h2>",
-  "html": "<!-- bm-seo4 v1 --><h2>Planning an accent wall behind a bed</h2><p>A queen mattress is 60 inches wide. Placed in the middle of a 144 inch wall, it covers the span from 42 to 102 inches. Take eleven 1x3 battens with one at each end, so the step from one batten middle to the next is 14 1/8 inches.</p><p>Battens 4 to 8 then sit behind the bed, with middles at 43 11/16 inches, 57 7/8 inches, 72 inches, 86 1/8 inches, 100 5/16 inches. The middle one, number 6, is at 72 inches, in line with the middle of the bed. A king mattress is 76 inches wide, so it spans 34 to 110 inches and hides the same 5 battens.</p><p>The bed edge at 42 inches sits 7/16 inch outside the left edge of batten 4. A near miss like that is easy to see, so try other counts in the tool before you commit.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>Planning an accent wall behind a bed</h2><p>A queen mattress is 60 inches wide. Placed in the middle of a 144 inch wall, it covers the span from 42 to 102 inches. Take eleven 1x3 battens with one at each end, so battens are 14 1/8 inches apart, middle to middle.</p><p>Battens 4 to 8 then sit behind the bed, with middles at 43 11/16 inches, 57 7/8 inches, 72 inches, 86 1/8 inches, 100 5/16 inches. The middle one, number 6, is at 72 inches, in line with the middle of the bed. A king mattress is 76 inches wide, so it spans 34 to 110 inches and hides the same 5 battens.</p><p>The bed edge at 42 inches sits 7/16 inch outside the left edge of batten 4. A near miss like that is easy to see, so try other counts in the tool before you commit.</p><!-- /bm-seo4 -->",
   "replace": []
  },
  "/cake-pan-converter/8-inch-to-9-inch-round-cake-pan/": {
   "anchor": "<h2>Questions about this swap</h2>",
-  "html": "<!-- bm-seo4 v1 --><h2>A two layer recipe in 9 inch pans</h2><p>Most 8 inch recipes make two layers. The recipe batter is about 2.6 cups a pan, so 5.2 cups in all. In 9 inch pans each layer takes about 3.3 cups, so you need about 6.6 cups of batter. So every ingredient goes up by 27%.</p><p>By weight, the sample changes like this. Flour: 240 g to 305 g. Sugar: 300 g to 380 g. Butter: 113 g to 145 g. A cup of flour is taken as 120 g.</p><p>The batter depth stays the same, so the time barely moves. For a recipe that bakes 40 minutes, start checking at 38 minutes and expect it done by 42. A wider layer can finish a few minutes early, so test at the early end.</p><p>Weigh the filled pans on a kitchen scale before they go in the oven. The two layers should match within a few grams.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>A two layer recipe in 9 inch pans</h2><p>Many 8 inch recipes make two layers. The recipe batter is about 2.6 cups a pan, so 5.2 cups in all. In 9 inch pans each layer takes about 3.3 cups, so you need about 6.6 cups of batter. So every ingredient goes up by 27%.</p><p>By weight, the sample changes like this. Flour: 240 g to 305 g. Sugar: 300 g to 380 g. Butter: 113 g to 145 g. A cup of flour is taken as 120 g.</p><p>The batter depth stays the same, so the time barely moves. For a recipe that bakes 40 minutes, start checking at 38 minutes and expect it done by 42. A wider layer can finish a few minutes early, so test at the early end.</p><p>Weigh the filled pans on a kitchen scale before they go in the oven. The two layers should match within a few grams.</p><!-- /bm-seo4 -->",
   "replace": [
    [
     "<p>The batter depth is close to the recipe pan. Keep the same oven temperature and check at about the same time.</p>",
@@ -299,7 +299,7 @@
  },
  "/cake-pan-converter/9x13-to-9-inch-round-cake-pan/": {
   "anchor": "<h2>Questions about this swap</h2>",
-  "html": "<!-- bm-seo4 v1 --><h2>One 9 inch round from a 9x13 recipe</h2><p>A 9x13 recipe fills the pan with about 6 cups of batter. One 9 inch round takes about 3.3 cups. The ratio is 63.6 / 117 = 0.54, so you make a little over half.</p><p>If you cook by scale, the sample needs 130 g of flour in place of 240 g, 160 g of sugar in place of 300 g and 60 g of butter in place of 113 g.</p><p>The depth is the same as in the 9x13, so the time stays near the recipe time. For a recipe that bakes 40 minutes, start checking at 38 minutes and expect it done by 42.</p><p>Cooks who want the whole recipe can bake two 9 inch rounds. That is 6.6 cups of room for 6 cups of batter, with a little to spare. Split the batter by weight, not by eye.</p><p>Cupcakes use up a full recipe if you want it all. After one 9 inch round takes 3.3 cups, about 2.7 cups are left. At 1/3 cup a liner, that fills 8 liners.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>One 9 inch round from a 9x13 recipe</h2><p>A 9x13 recipe fills the pan with about 6 cups of batter. One 9 inch round takes about 3.3 cups. The ratio is 63.6 / 117 = 0.54, so you make a little over half.</p><p>If you cook by scale, the sample needs 130 g of flour in place of 240 g, 160 g of sugar in place of 300 g and 60 g of butter in place of 113 g.</p><p>The depth is the same as in the 9x13, so the time stays near the recipe time. For a recipe that bakes 45 minutes, start checking at 42.75 minutes and expect it done by 47.25.</p><p>Cooks who want the whole recipe can bake two 9 inch rounds. That is 6.6 cups of room for 6 cups of batter, with a little to spare. Split the batter by weight, not by eye.</p><p>Cupcakes use up a full recipe if you want it all. After one 9 inch round takes 3.3 cups, about 2.7 cups are left. At 1/3 cup a liner, that fills 8 liners.</p><!-- /bm-seo4 -->",
   "replace": [
    [
     "<p>The batter depth is close to the recipe pan. Keep the same oven temperature and check at about the same time.</p>",
@@ -322,12 +322,16 @@
    [
     "<p>Fill any pan no more than two thirds full. Bake leftover batter as cupcakes.</p>",
     ""
+   ],
+   [
+    "spread it thin, about half an inch deep.",
+    "spread it thin, about 3/8 inch deep."
    ]
   ]
  },
  "/cake-pan-converter/9x13-to-two-8-inch-round-pans/": {
   "anchor": "<h2>Questions about this swap</h2>",
-  "html": "<!-- bm-seo4 v1 --><h2>Splitting a 9x13 batter between two layers</h2><p>The 9x13 recipe makes about 6 cups of batter. Two 8 inch pans take about 5.2 cups in all, which is 2.6 cups a pan. The factor is 0.86, so you make a little less than the full recipe.</p><p>By weight, the sample changes like this. Flour: 240 g to 205 g. Sugar: 300 g to 260 g. Butter: 113 g to 95 g. A cup of flour is taken as 120 g.</p><p>Put the mixing bowl on a scale. Zero it, pour in the batter, and note the weight. Pour half into each pan by weight, since a spoon or a cup will not match as well. Tap each pan on the counter to settle the batter.</p><p>For a recipe that bakes 40 minutes, start checking at 38 minutes and expect it done by 42. Thin layers can finish a little early, so keep a skewer ready at the early end of that window.</p><p>Each pan holds about 7 cups to the rim. Two thirds of that is 4.6 cups, and each pan gets about 2.6 cups.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>Splitting a 9x13 batter between two layers</h2><p>The 9x13 recipe makes about 6 cups of batter. Two 8 inch pans take about 5.2 cups in all, which is 2.6 cups a pan. The factor is 0.86, so you make a little less than the full recipe.</p><p>By weight, the sample changes like this. Flour: 240 g to 205 g. Sugar: 300 g to 260 g. Butter: 113 g to 95 g. A cup of flour is taken as 120 g.</p><p>Put the mixing bowl on a scale. Zero it, pour in the batter, and note the weight. Pour half into each pan by weight, since a spoon or a cup will not match as well. Tap each pan on the counter to settle the batter.</p><p>For a recipe that bakes 35 minutes, start checking at 33.25 minutes and expect it done by 36.75. Thin layers can finish a little early, so keep a skewer ready at the early end of that window.</p><p>Each pan holds about 7 cups to the rim. Two thirds of that is 4.6 cups, and each pan gets about 2.6 cups.</p><!-- /bm-seo4 -->",
   "replace": [
    [
     "<p>The batter depth is close to the recipe pan. Keep the same oven temperature and check at about the same time.</p>",
@@ -341,7 +345,7 @@
  },
  "/cake-pan-converter/9x5-loaf-to-8x4-loaf/": {
   "anchor": "<h2>Questions about this swap</h2>",
-  "html": "<!-- bm-seo4 v1 --><h2>What to do with the extra loaf batter</h2><p>A 9x5 loaf recipe makes about 3.2 cups of batter. An 8x4 pan takes about 2.3 cups. The difference is 0.9 cups.</p><p>You have two choices. Scale every ingredient by 0.71, as the table above does. Or bake the full recipe and use the 0.9 cups of extra batter in muffin liners. At about 1/3 cup a liner, that fills 2 or 3 muffins.</p><p>Weighed instead of measured, the sample recipe takes 170 g of flour (it was 240 g), 215 g of sugar (it was 300 g) and 80 g of butter (it was 113 g).</p><p>For a loaf that bakes 60 minutes, start checking at 57 minutes and expect it done by 63. Muffins bake much faster, so start testing them at 18 to 20 minutes.</p><p>As a check on the scaled recipe, 3.2 x 0.71 = 2.3 cups, which matches the 8x4 pan. That sits at 57% of a safe fill.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>What to do with the extra loaf batter</h2><p>A 9x5 loaf recipe makes about 3.2 cups of batter. An 8x4 pan takes about 2.3 cups. The difference is 0.9 cups.</p><p>You have two choices. Scale every ingredient by 0.71, as the table above does. Or bake the full recipe and use the 0.9 cups of extra batter in muffin liners. At about 1/3 cup a liner, that fills 2 or 3 muffins.</p><p>Weighed instead of measured, the sample recipe takes 170 g of flour (it was 240 g), 215 g of sugar (it was 300 g) and 80 g of butter (it was 113 g).</p><p>For a loaf that bakes 60 minutes, start checking at 57 minutes and expect it done by 63. Muffins bake much faster, so start testing them at about 18 to 20 minutes.</p><p>As a check on the scaled recipe, 3.2 x 0.71 = 2.3 cups, which matches the 8x4 pan. That sits at 57% of a safe fill.</p><!-- /bm-seo4 -->",
   "replace": [
    [
     "<p>The batter depth is close to the recipe pan. Keep the same oven temperature and check at about the same time.</p>",
@@ -471,12 +475,12 @@
  },
  "/rolling-offset-calculator/copper-rolling-offset-calculator/": {
   "anchor": "<h2>Questions</h2>",
-  "html": "<!-- bm-seo4 v1 --><h2>A 7 by 24 offset in 3/4 inch copper</h2><p>With a rise of 7 inches and a roll of 24 inches, the true offset is 25 inches. At 45 degrees the travel is 25 x 1.414 = 35.36 inches, or 35 3/8 inches from the middle of one fitting to the middle of the other.</p><p>The take-off for a 3/4 inch 45 degree elbow is 11/32 inch, which is 0.344. Take it off twice: 35.36 - 0.688 = 34 11/16 inches (34.67). That is the length of tube between the two cup bottoms.</p><p>A 10 foot stick of tube is 120 inches. It gives three pieces of 34 11/16 inches, which use 104.0 inches, and leaves about 16.0 inches. The saw cuts take a little more.</p><p>Mark the cup depth on the tube with a pencil before you flux it, so you can see that the tube reached the bottom of each cup. A tube that stops short makes the offset too long.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>A 9 by 40 offset in 3/4 inch copper</h2><p>With a rise of 9 inches and a roll of 40 inches, the true offset is 41 inches. At 45 degrees the travel is 41 x 1.414 = 57.98 inches, or 58 inches from the middle of one fitting to the middle of the other.</p><p>The take-off for a 3/4 inch 45 degree elbow is 11/32 inch, which is 0.344. Take it off twice: 57.98 - 0.688 = 57 5/16 inches (57.30). That is the length of tube between the two cup bottoms.</p><p>A 10 foot stick of tube is 120 inches. It gives two pieces of 57 5/16 inches, which use 114.6 inches, and leaves about 5.4 inches. The saw cuts take a little more.</p><p>Mark the cup depth on the tube with a pencil before you flux it, so you can see that the tube reached the bottom of each cup. A tube that stops short makes the offset too long.</p><!-- /bm-seo4 -->",
   "replace": []
  },
  "/rolling-offset-calculator/emt-rolling-offset-calculator/": {
   "anchor": "<h2>Questions</h2>",
-  "html": "<!-- bm-seo4 v1 --><h2>A 12 by 16 offset in EMT with three benders</h2><p>With a rise of 12 inches and a roll of 16 inches, the true offset is 20 inches. The bend plane tilts 53.1 degrees from the rise direction, the figure the tool shows for conduit. The bender angle sets the bend spacing and the shrink.</p><p>At 22.5 degrees the bends are 52 1/4 inches apart and the shrink is 4 inches. At 30 degrees the bends are 40 inches apart and the shrink is 5 3/8 inches. At 45 degrees the bends are 28 5/16 inches apart and the shrink is 8 5/16 inches.</p><p>Take the 30 degree case with the first mark 20 inches from the end. Bend 1 goes at 20 inches and bend 2 at 20 + 40 = 60 inches. Add 5 3/8 inches to your overall length, because the conduit loses that much in the two bends.</p><p>A smaller bender angle gives a long, gentle offset but needs more room between the bends. A larger angle is shorter but turns harder.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>A 12 by 16 offset in EMT at three bender angles</h2><p>With a rise of 12 inches and a roll of 16 inches, the true offset is 20 inches. The bend plane tilts 53.1 degrees from the rise direction, the figure the tool shows for conduit. The bender angle sets the bend spacing and the shrink.</p><p>At 22.5 degrees the bends are 52 1/4 inches apart and the shrink is 4 inches. At 30 degrees the bends are 40 inches apart and the shrink is 5 3/8 inches. At 45 degrees the bends are 28 5/16 inches apart and the shrink is 8 5/16 inches.</p><p>Take the 30 degree case with the first mark 20 inches from the end. Bend 1 goes at 20 inches and bend 2 at 20 + 40 = 60 inches. Add 5 3/8 inches to your overall length, because the conduit loses that much in the two bends.</p><p>A smaller bender angle gives a long, gentle offset but needs more room between the bends. A larger angle is shorter but turns harder.</p><!-- /bm-seo4 -->",
   "replace": []
  },
  "/rolling-offset-calculator/how-to-do-a-rolling-offset/": {
@@ -486,7 +490,7 @@
  },
  "/rolling-offset-calculator/pvc-rolling-offset-calculator/": {
   "anchor": "<h2>Questions</h2>",
-  "html": "<!-- bm-seo4 v1 --><h2>A 10 by 24 offset in 2 inch PVC</h2><p>With a rise of 10 inches and a roll of 24 inches, the true offset is 26 inches. The travel at 45 degrees is 26 x 1.414 = 36 3/4 inches (36.77). The two sockets use the take-off of 11/16 inch each.</p><p>Cut length = 36.77 - 2 x 0.6875 = 35 3/8 inches (35.39). The pipe bottoms out in each socket, so this is the length of pipe between the two socket bottoms.</p><p>The fittings tilt 22.6 degrees from level, a shallow plane because the roll is much larger than the rise. Mark the pipe and each fitting with one pencil line, so you can line them up again after the primer goes on.</p><p>A 10 foot length of Schedule 40 pipe is 120 inches. It gives three pieces of this offset, with 13.8 inches left over before the saw cuts.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>A 15 by 36 offset in 2 inch PVC</h2><p>With a rise of 15 inches and a roll of 36 inches, the true offset is 39 inches. The travel at 45 degrees is 39 x 1.414 = 55 1/8 inches (55.15). The two sockets use the take-off of 11/16 inch each.</p><p>Cut length = 55.15 - 2 x 0.6875 = 53 3/4 inches (53.78). The pipe bottoms out in each socket, so this is the length of pipe between the two socket bottoms.</p><p>The fittings tilt 22.6 degrees from level, a shallow plane because the roll is much larger than the rise. Mark the pipe and each fitting with one pencil line, so you can line them up again after the primer goes on.</p><p>A 10 foot length of Schedule 40 pipe is 120 inches. It gives two pieces of this offset, with 12.4 inches left over before the saw cuts.</p><!-- /bm-seo4 -->",
   "replace": []
  },
  "/rolling-offset-calculator/rolling-offset-example/": {
@@ -496,12 +500,12 @@
  },
  "/rolling-offset-calculator/rolling-offset-formula/": {
   "anchor": "<h2>Questions</h2>",
-  "html": "<!-- bm-seo4 v1 --><h2>The formulas with 16 and 30</h2><p>Use a rise of 16 inches and a roll of 30 inches. True offset = the square root of (16 x 16 + 30 x 30) = the square root of 1156 = 34 inches.</p><p>At 45 degrees: travel = 34 / sin 45 = 48 1/16 inches (48.08). Run = 34 / tan 45 = 34 inches. Shrink = 34 x tan 22.5 = 14 1/16 inches (14.08).</p><p>At 30 degrees: travel = 34 / sin 30 = 68 inches. Run = 34 / tan 30 = 58 7/8 inches (58.89). Shrink = 34 x tan 15 = 9 1/8 inches (9.11).</p><p>The fitting roll angle is the arctangent of 16 / 30, which is 28.1 degrees from level. If you work in degrees, set a calculator to degree mode before you press sin or tan. A calculator in radian mode gives nonsense.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>The formulas with 20 and 48</h2><p>Use a rise of 20 inches and a roll of 48 inches. True offset = the square root of (20 x 20 + 48 x 48) = the square root of 2704 = 52 inches.</p><p>At 45 degrees: travel = 52 / sin 45 = 73 9/16 inches (73.54). Run = 52 / tan 45 = 52 inches. Shrink = 52 x tan 22.5 = 21 9/16 inches (21.54).</p><p>At 30 degrees: travel = 52 / sin 30 = 104 inches. Run = 52 / tan 30 = 90 1/16 inches (90.07). Shrink = 52 x tan 15 = 13 15/16 inches (13.93).</p><p>The fitting roll angle is the arctangent of 20 / 48, which is 22.6 degrees from level. If you work in degrees, set a calculator to degree mode before you press sin or tan. A calculator in radian mode gives nonsense.</p><!-- /bm-seo4 -->",
   "replace": []
  },
  "/rolling-offset-calculator/rolling-offset-multiplier-chart/": {
   "anchor": "<h2>Questions</h2>",
-  "html": "<!-- bm-seo4 v1 --><h2>Reading the chart for a 26 inch true offset</h2><p>Take a true offset of 26 inches. Multiply by the factor for your bender: 22.5 degrees gives 26 x 2.613 = 67 15/16 inches (67.94). 30 degrees gives 26 x 2 = 52 inches. 45 degrees gives 26 x 1.414 = 36 3/4 inches (36.77). 60 degrees gives 26 x 1.155 = 30 inches (30.02).</p><p>Field charts round the 22.5 degree factor to 2.6. On this offset that gives 26 x 2.6 = 67.6 inches, against 67.94 inches from the exact factor. The gap is 0.34 inches, about 11/32 inch.</p><p>At 10 degrees the chart rounds 5.76 to 5.8. On a 26 inch offset that is 150.8 inches against 149.7 inches, a gap of 1.1 inches. Small angles magnify any rounding.</p><p>Use the rounded factor for a quick check and the exact one for the mark you cut or bend.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>Reading the chart for a 40 inch true offset</h2><p>Take a true offset of 40 inches. Multiply by the factor for your bender: 22.5 degrees gives 40 x 2.613 = 104 1/2 inches (104.52). 30 degrees gives 40 x 2 = 80 inches. 45 degrees gives 40 x 1.414 = 56 9/16 inches (56.57). 60 degrees gives 40 x 1.155 = 46 3/16 inches (46.19).</p><p>Field charts round the 22.5 degree factor to 2.6. On this offset that gives 40 x 2.6 = 104.0 inches, against 104.52 inches from the exact factor. The gap is 0.52 inches, about 1/2 inch.</p><p>At 10 degrees the chart rounds 5.76 to 5.8. On a 40 inch offset that is 232.0 inches against 230.4 inches, a gap of 1.6 inches. Small angles magnify any rounding.</p><p>Use the rounded factor for a quick check and the exact one for the mark you cut or bend.</p><!-- /bm-seo4 -->",
   "replace": []
  },
  "/sourdough-starter-calculator/1-1-1-feeding-ratio/": {
@@ -541,12 +545,12 @@
  },
  "/sourdough-starter-calculator/sourdough-discard-calculator/": {
   "anchor": "<h2>Quick answers</h2>",
-  "html": "<!-- bm-seo4 v1 --><h2>Discard in a week, keeping 30 g or 10 g</h2><p>Take a jar that holds 450 g of starter. If you keep 30 g, you discard 420 g. At 1:5:5 you add 150 g of flour and 150 g of water, and the jar is back to 330 g.</p><p>Do that every day and you discard about 300 g of the 330 g, which is 2,100 g a week, and you use 1,050 g of flour. Keep 10 g instead. Each feeding adds 50 g of flour and 50 g of water for a 110 g jar. You then discard about 100 g a day, which is 700 g a week, and use 350 g of flour.</p><p>So the smaller starter wastes a third as much flour, which is 350 g against 1,050 g. The cost is less starter to work with, so a 1 g scale error is 10% of the jar.</p><p>If a recipe uses discard, collect it in a covered jar in the fridge. Weigh each day's discard on the scale, so you know when you have enough.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>Discard in a week, keeping 30 g or 10 g</h2><p>Take a jar that holds 450 g of starter. If you keep 30 g, you discard 420 g. At 1:5:5 you add 150 g of flour and 150 g of water, and the jar is back to 330 g.</p><p>Do that every day and you discard about 300 g of the 330 g, which is 2,100 g a week, and you use 1,050 g of flour. Keep 10 g instead. Each feeding adds 50 g of flour and 50 g of water for a 110 g jar. You then discard about 100 g a day, which is 700 g a week, and use 350 g of flour.</p><p>So the smaller starter wastes a third as much flour, which is 350 g against 1,050 g. The cost is less starter to work with, so a 1 g scale error is 10% of the starter you keep.</p><p>If a recipe uses discard, collect it in a covered jar in the fridge. Weigh each day's discard on the scale, so you know when you have enough.</p><!-- /bm-seo4 -->",
   "replace": []
  },
  "/sourdough-starter-calculator/sourdough-starter-peak-time-calculator/": {
   "anchor": "<h2>Quick answers</h2>",
-  "html": "<!-- bm-seo4 v1 --><h2>The halving rule, applied</h2><p>The page says every 18 °F of extra warmth cuts the wait about in half. Start from the 70 °F figures: 4 to 6.5 hours for 1:1:1 and 10 to 15 hours for 1:5:5.</p><p>At 79 °F, which is 9 degrees warmer, the factor is 0.71. That gives about 2.8 to 4.6 hours for 1:1:1 and 7.1 to 10.6 hours for 1:5:5. At 88 °F the factor is 0.5, which gives 2.0 to 3.3 and 5.0 to 7.5 hours. At 61 °F the wait stretches by 1.41, to 5.7 to 9.2 and 14.1 to 21.2 hours.</p><p>These are rough, and the tool's own table may differ by a few tenths of an hour. Use them to plan, then check the jar.</p><!-- /bm-seo4 -->",
+  "html": "<!-- bm-seo4 v1 --><h2>The halving rule, applied</h2><p>The page says every 18 °F of extra warmth cuts the wait about in half. Start from the 70 °F figures: 4 to 6.5 hours for 1:1:1 and 10 to 15 hours for 1:5:5.</p><p>At 79 °F, which is 9 degrees warmer, the factor is 0.71. Applied to the 70 °F figures, that gives about 3 to 4.5 hours for 1:1:1 and 7 to 10 hours for 1:5:5. At 88 °F the factor is 0.5, which gives about 2 to 3 hours for 1:1:1. At 61 °F the wait stretches by 1.41, to about 6 to 9 hours for 1:1:1 and 14 to 21 hours for 1:5:5.</p><p>These match the tool above, which rounds to half hours. Set the tool to your own temperature before you plan a feed.</p><!-- /bm-seo4 -->",
   "replace": []
  }
 }
