@@ -2,6 +2,7 @@
 // No file access and no imports. site-shell.mjs and site-404.mjs call these.
 
 // Colors used: #fff #e5e7eb #111827 #374151 #2563eb (light); #0b0f17 #1f2937 #e5e7eb #d1d5db (dark).
+// Dark rules also carry !important so they beat the light !important rules.
 // !important on the header background, border, logo image and link font: a tool skin (retro) styles every <header> and must not change the shared one.
 // Dark rules, written once. darkCss() adds a selector prefix to every selector.
 const DARK_RULES = [
@@ -20,7 +21,7 @@ export const HEAD_CSS = '<style>'
   + '.bm-head a{color:#374151;text-decoration:none}'
   + '.bm-head a:hover{text-decoration:underline}'
   + '.bm-head a:focus-visible,.bm-head button:focus-visible,.bm-trust a:focus-visible{outline:2px solid #2563eb;outline-offset:2px}'
-  + '.bm-head .bm-logo{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;color:#111827}'
+  + '.bm-head .bm-logo{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;font-weight:700;color:#111827}'
   + '.bm-head .bm-logo img{display:block;width:32px;height:32px;border:0!important;border-radius:6px!important}'
   + '.bm-head a{font-family:inherit!important}'
   + '.bm-head .bm-crumb{flex:1;min-width:0}'
@@ -28,10 +29,10 @@ export const HEAD_CSS = '<style>'
   + '.bm-head .bm-crumb li{display:flex;align-items:center;min-width:0;margin:0;padding:0;color:#374151}'
   + '.bm-head .bm-crumb li+li:last-child{flex:1 1 auto}'
   + '.bm-head .bm-crumb li span[aria-hidden="true"]{padding:0 6px}'
-  + '.bm-head .bm-crumb a{display:inline-flex;align-items:center;min-height:44px}'
+  + '.bm-head .bm-crumb a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}'
   + '.bm-head .bm-crumb [aria-current="page"]{display:block;color:#111827;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
   + '.bm-head .bm-nav{display:none;align-items:center;gap:4px}'
-  + '.bm-head .bm-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:6px}'
+  + '.bm-head .bm-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:6px;white-space:nowrap}'
   + '.bm-head .bm-nav a[aria-current="page"]{color:#111827;font-weight:600}'
   + '.bm-head .bm-ctl{display:flex;align-items:center;gap:8px;margin-left:auto}'
   + '.bm-head .bm-ctl button{min-width:44px;min-height:44px}'
@@ -39,7 +40,8 @@ export const HEAD_CSS = '<style>'
   + '.bm-trust p{margin:0 0 4px}'
   + '.bm-trust a{color:#111827;text-decoration:underline;display:inline-block;padding:10px 0}'
   + '@media (max-width:479px){.bm-head .bm-logo span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}'
-  + '@media (min-width:768px){.bm-head .bm-nav{display:flex}}'
+  + '.bm-head .hcal .chip-static{min-width:0}'
+  + '@media (min-width:1100px){.bm-head .bm-nav{display:flex}}'
   + darkCss('html[data-theme="dark"]')
   + '@media (prefers-color-scheme:dark){' + darkCss('html:not([data-theme])') + '}'
   + '@media print{.bm-head,.bm-trust{display:none}}'
@@ -61,7 +63,7 @@ export function headerHtml({ crumbs, controls, current, navLinks = [] }) {
   const extra = navLinks.map(l => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join('');
   const all = `<a href="/tools/"${current === 'tools' ? ' aria-current="page"' : ''}>All tools</a>`;
   const nav = `<nav class="bm-nav" aria-label="Bingemind">${extra}${all}<a href="/about/">About</a><a href="/contact/">Contact</a></nav>`;
-  return '<!-- bm-head v1 -->' + HEAD_CSS + '<header class="bm-head"><div class="bm-head-in">' + logo + crumb + nav
+  return '<!-- bm-head v2 -->' + HEAD_CSS + '<header class="bm-head"><div class="bm-head-in">' + logo + crumb + nav
     + '<div class="bm-ctl">' + controls + '</div></div></header><!-- /bm-head -->';
 }
 
@@ -75,10 +77,23 @@ export function isPolicyOr404(relPath) {
   return /^[^/]+\/404\.html$/.test(relPath) || /^[^/]+\/(about|contact|privacy|terms)\/index\.html$/.test(relPath);
 }
 
+
+// Pages made with bm-head v1: swap in the v2 style and put the theme button last in .bm-ctl.
+function upgradeHead(html) {
+  if (!html.includes('<!-- bm-head v1 -->')) return { html, changed: false };
+  let out = html.replace(/<!-- bm-head v1 --><style>[\s\S]*?<\/style>/, () => '<!-- bm-head v2 -->' + HEAD_CSS);
+  out = out.replace(/(<div class="bm-ctl">)([\s\S]*?)(<\/div><\/div><\/header>)/, (all, a, ctl, c) => {
+    const m = ctl.match(/<button\b[^>]*(?:id="theme-toggle"|data-theme-toggle)[^>]*>[\s\S]*?<\/button>/);
+    return m ? a + ctl.replace(m[0], '') + m[0] + c : all;
+  });
+  return { html: out, changed: out !== html };
+}
+
 const TOPBAR = /<!-- bm-topbar v1 -->[\s\S]*?<!-- \/bm-topbar -->/g;
 
 export function transformToolPage(html, { slug, name, isToolHome, policy = false }) {
-  if (html.includes('<!-- bm-head v1 -->')) return { html, changed: false };
+  if (html.includes('<!-- bm-head v2 -->')) return { html, changed: false };
+  if (html.includes('<!-- bm-head v1 -->')) return upgradeHead(html);
   const bars = html.match(TOPBAR) || [];
   if (bars.length !== 1) throw new Error('topbar count: ' + slug);
   const barStart = html.indexOf(bars[0]);
@@ -117,7 +132,7 @@ export function transformToolPage(html, { slug, name, isToolHome, policy = false
     if (!outside.includes(`href="${l.href}"`)) throw new Error('sub-page link only in header: ' + l.href);
   }
   const crumbs = [{ label: 'Tools', href: '/tools/' }, isToolHome ? { label: name } : { label: name, href: '/' + slug + '/' }];
-  const header = headerHtml({ crumbs, controls: theme + region + cal, current: '', navLinks }) + scripts.join('');
+  const header = headerHtml({ crumbs, controls: region + cal + theme, current: '', navLinks }) + scripts.join('');
   // The new header sits where the old one was, so the skip link stays first.
   let out = html.slice(0, barStart) + '<!-- bm-topbar v1 --><!-- /bm-topbar -->' + after.replace(oldHeader, () => header);
   if (!policy) out = out.replace('</main>', () => '</main>' + trustHtml({ name, slug }));
@@ -126,7 +141,8 @@ export function transformToolPage(html, { slug, name, isToolHome, policy = false
 
 // Hub page: the top row sits inside <main>. Replace it with the same header.
 export function hubTransform(html) {
-  if (html.includes('<!-- bm-head v1 -->')) return { html, changed: false };
+  if (html.includes('<!-- bm-head v2 -->')) return { html, changed: false };
+  if (html.includes('<!-- bm-head v1 -->')) return upgradeHead(html);
   const tops = html.match(/<div class="top">[\s\S]*?<\/div>/g) || [];
   if (tops.length !== 1) throw new Error('hub: top row count ' + tops.length);
   const button = tops[0].match(/<button\b[^>]*id="theme-toggle"[^>]*>[\s\S]*?<\/button>/);
@@ -177,9 +193,9 @@ const THEME_BUTTON = '<button type="button" id="theme-toggle" aria-label="Switch
 
 const PAGE_JS = '<script>'
   + "document.getElementById('theme-toggle').addEventListener('click',function(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}});"
-  + "(function(){var q=document.getElementById('q404'),items=document.querySelectorAll('#all404 li'),count=document.getElementById('count404'),none=document.getElementById('none404');"
+  + "(function(){var q=document.getElementById('q404'),items=document.querySelectorAll('#all404 li'),count=document.getElementById('count404'),none=document.getElementById('none404'),pop=document.getElementById('pop404');"
   + "function run(){var v=q.value.trim().toLowerCase(),n=0;items.forEach(function(li){var show=!v||li.getAttribute('data-t').indexOf(v)>-1;li.hidden=!show;if(show)n++});"
-  + "count.textContent=n+(n===1?' tool':' tools');none.hidden=n>0}"
+  + "count.textContent=n+(n===1?' tool':' tools');none.hidden=n>0;pop.hidden=!!v}"
   + "q.addEventListener('input',run);run()})();"
   + '</script>';
 
@@ -198,7 +214,7 @@ export function page404(cards) {
     + '<label for="q404">Find a tool</label><input id="q404" type="search" autocomplete="off">'
     + '<p class="count" id="count404" aria-live="polite">' + cards.length + ' tools</p>'
     + '<p class="none" id="none404" hidden>No tool matches that. <a href="/contact/?tool=missing-page">Tell us what you wanted.</a></p>'
-    + '<h2>Popular tools</h2><ul>' + popular + '</ul>'
+    + '<div id="pop404"><h2>Popular tools</h2><ul>' + popular + '</ul></div>'
     + '<h2>All tools</h2><ul id="all404">' + all + '</ul>'
     + '<p>Looking for something we do not have yet? <a href="/contact/?tool=missing-page">Tell us what you wanted.</a></p></main>'
     + '<footer class="bm404-foot"><p>&copy; 2026 Bingemind</p></footer>' + PAGE_JS + '</body></html>\n';

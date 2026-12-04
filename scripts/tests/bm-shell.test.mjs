@@ -124,7 +124,7 @@ test('hub transform', () => {
   const { html, changed } = hubTransform(hub);
   assert.equal(changed, true);
   assert.ok(!html.includes('class="top"'));
-  assert.ok(html.indexOf('<body><!-- bm-head v1 -->') > -1);
+  assert.ok(html.indexOf('<body><!-- bm-head v2 -->') > -1);
   assert.ok(/<div class="bm-ctl"><button[^>]*id="theme-toggle"/.test(html));
   assert.ok(html.includes('<a href="/tools/" aria-current="page">All tools</a>'));
   assert.equal(hubTransform(html).changed, false);
@@ -143,4 +143,13 @@ test('404 page', () => {
   assert.ok(html.includes("addEventListener('input'"));
   assert.ok(html.includes('<footer class="bm404-foot">'));
   assert.ok(!/position:\s*(fixed|sticky)/.test(html));
+});
+
+test('v1 page is upgraded to v2: new style, theme button last', () => {
+  const v1 = '<body><!-- bm-head v1 --><style>.old{}</style><header class="bm-head"><div class="bm-head-in"><div class="bm-ctl">' + THEME + '<div class="hcal">x</div></div></div></header><!-- /bm-head --></body>';
+  const { html, changed } = transformToolPage(v1, opts);
+  assert.equal(changed, true);
+  assert.ok(html.includes('<!-- bm-head v2 -->') && !html.includes('.old{}') && html.includes('min-width:1100px'));
+  assert.ok(html.indexOf('class="hcal"') < html.indexOf('id="theme-toggle"'));
+  assert.equal(transformToolPage(html, opts).changed, false);
 });

@@ -34,7 +34,7 @@ for f in tool_pages:
     fail(f'one bm-head header: {rel} (header tags: {s.count("<header")})')
   if s.count('<!-- bm-topbar v1 --><!-- /bm-topbar -->') != 1 or s.count('<!-- bm-topbar v1 -->') != 1:
     fail(f'topbar marker pair empty and once: {rel}')
-  if s.count('<!-- bm-head v1 -->') != 1:
+  if s.count('<!-- bm-head v2 -->') != 1:
     fail(f'bm-head marker once: {rel}')
   head_at = s.index('<header class="bm-head">')
   skip = re.search(r'<a\b[^>]*href="#[^"]*"[^>]*>\s*Skip', s)
