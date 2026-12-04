@@ -1,0 +1,1 @@
+import{PDFDocument as e,degrees as t}from"./es.DrsSTmgG.js";async function n(n,r){let i={},a=await e.create();for(let o of r){i[o.file]||(i[o.file]=await e.load(n[o.file]));let[r]=await a.copyPages(i[o.file],[o.src]),s=r.getRotation().angle;r.setRotation(t((s+o.rot)%360)),a.addPage(r)}return a.save()}export{n as buildPdf};

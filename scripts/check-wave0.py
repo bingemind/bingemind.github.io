@@ -142,6 +142,11 @@ for d in tool_dirs:
           reason = 'same-origin fetch (wasm library)'
         elif m.group(0) == 'XMLHttpRequest' and re.search(r'(typeof XMLHttpRequest!="undefined"|new XMLHttpRequest;(?:return |if\()?[A-Za-z0-9_$]+\.open\("(GET|HEAD)",[A-Za-z0-9_$]+)', chunk[max(0, m.start() - 20):m.start() + 80]):
           reason = 'same-origin read of a library file (emscripten)'
+        elif d.name == 'signature-to-png' and tail.startswith('fetch(S.dataset.sample)'):
+          reason = 'fetch of the bundled sample image (data-sample is a same-origin path)'
+        elif d.name == 'rearrange-pdf-pages' and re.match(r'pdf(\.worker\.min)?\.[A-Za-z0-9_-]+\.m?js$', f.name):
+          # pdf.js loads its own cMap and font files and parses with xref.fetch(). The tool's network test (9 GET requests, no file name or bytes) shows no upload.
+          reason = 'pdf.js library code (tool network test passes)'
         if reason:
           reviewed.append((str(f.relative_to(root)), reason))
           continue

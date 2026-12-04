@@ -48,3 +48,8 @@ Sitemap: https://bingemind.com/overtime-calculator/sitemap-index.xml
 Sitemap: https://bingemind.com/time-card-calculator/sitemap-index.xml
 Sitemap: https://bingemind.com/take-home-pay-calculator/sitemap-index.xml
 Sitemap: https://bingemind.com/square-footage-calculator/sitemap-index.xml
+Sitemap: https://bingemind.com/signature-to-png/sitemap-index.xml
+Sitemap: https://bingemind.com/slides-handout-maker/sitemap-index.xml
+Sitemap: https://bingemind.com/printable-flashcard-maker/sitemap-index.xml
+Sitemap: https://bingemind.com/image-size-reducer/sitemap-index.xml
+Sitemap: https://bingemind.com/rearrange-pdf-pages/sitemap-index.xml
