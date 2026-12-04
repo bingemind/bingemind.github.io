@@ -213,7 +213,13 @@ for p in r.rglob('*.html'):
   if old.returncode:continue
   new=p.read_text()
   if canon_re.findall(old.stdout)!=canon_re.findall(new):seo3c.append(f'Canonical changed: {rel}')
-  if re.findall(r'<a\b[^>]*\bhref=["\'](#[^"\']*)',old.stdout,re.I)!=[h for h in re.findall(r'<a\b[^>]*\bhref=["\']([^"\']*)',new,re.I) if h.startswith('#')]:seo3c.append(f'In-page link changed: {rel}')
+  old_links=re.findall(r'<a\b[^>]*\bhref=["\'](#[^"\']*)',old.stdout,re.I)
+  new_links=[h for h in re.findall(r'<a\b[^>]*\bhref=["\']([^"\']*)',new,re.I) if h.startswith('#')]
+  # Hub only (owner, 5 Dec): new group chips may be added; every old link must stay, in the same order.
+  if rel=='tools/index.html':
+    it=iter(new_links)
+    if not all(h in it for h in old_links):seo3c.append(f'In-page link changed: {rel}')
+  elif old_links!=new_links:seo3c.append(f'In-page link changed: {rel}')
 assert not seo3c,seo3c[:10]
 print('PASS seo-3c: canonical links and in-page # links match 9c89630')
 # SEO-4: unique worked text on templated variant pages. Same title, canonical, schema type, ads loader and one H1.
