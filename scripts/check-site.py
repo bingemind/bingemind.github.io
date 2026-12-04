@@ -52,7 +52,8 @@ index=ET.parse(r/'sitemap-index.xml');assert any(n.find('s:loc',ns).text=='https
 print('PASS new pages: one H1, indexable, canonical, root sitemap and index')
 baseline='HEAD'
 if subprocess.check_output(['git','log','-1','--format=%s'],cwd=r,text=True).strip()=='AdSense fixes: contact, about, terms, footer, consent, tools-first home':baseline='HEAD^'
-if subprocess.check_output(['git','log','-1','--format=%s'],cwd=r,text=True).startswith('SEO-4'):
+# WAVE0 commits come after SEO-4, so they use the same baseline (the parent of the first SEO-4 commit).
+if subprocess.check_output(['git','log','-1','--format=%s'],cwd=r,text=True).startswith(('SEO-4','WAVE0')):
  # Compare with the parent of the first SEO-4 commit, so SEO-4b and later fixes are checked against the same baseline.
  first=subprocess.check_output(['git','log','--format=%H','--grep=^SEO-4','--reverse'],cwd=r,text=True).split()[0]
  baseline=first+'^'
