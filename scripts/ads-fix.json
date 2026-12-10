@@ -1,5 +1,5 @@
 {
- "_note": "ADS-FIX 2026-12-10. privacy: per-tool privacy pages, replace sentences that say the site has no ads, no analytics or no cookie banner. pages: other text fixes in tool pages. Run by scripts/site-ads-fix.mjs.",
+ "_note": "ADS-FIX 2026-12-10. privacy: per-tool privacy pages, replace sentences that say the site has no ads, no analytics or no cookie banner. pages: other text fixes in tool pages. Run by scripts/site-ads-fix.mjs. noAds: tools that must not load AdSense at all (owner, 10 Dec: the galactic tool is a kids tool).",
  "updated": "December 10, 2026",
  "privacy": [
   {
@@ -91,5 +91,8 @@
    "from": "<li>This makes a picture of your signature. It is not a certified electronic signature.</li>",
    "to": "<li>This makes a picture of your signature. It is not a certified electronic signature.</li> <li>Only use your own signature. Do not copy another person's signature without their permission.</li>"
   }
+ ],
+ "noAds": [
+  "standard-galactic-alphabet-translator"
  ]
 }

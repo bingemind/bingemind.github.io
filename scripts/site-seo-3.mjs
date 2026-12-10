@@ -47,10 +47,6 @@ async function walk(dir, tool) {
     if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
     const before = await readFile(file, 'utf8');
     let html = before;
-    if (tool === 'standard-galactic-alphabet-translator' && entry.name === 'index.html' && !html.includes('adsbygoogle.js')) {
-      if (!html.includes('</head>')) throw new Error(`Missing head: ${file}`);
-      html = html.replace('</head>', `${loader}\n</head>`); adsense++;
-    }
     if (path.relative(root, file) === copyPage) {
       const tags = /<meta\b(?=[^>]*\sname\s*=\s*(['"])robots\1)[^>]*>/gi;
       const robots = '<meta name="robots" content="noindex, follow">';

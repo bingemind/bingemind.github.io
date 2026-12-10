@@ -11,9 +11,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 root = Path(__file__).resolve().parents[1]
-# Owner decision pending: the galactic tool was built as a kids' tool with no ads. Its privacy page
-# stays as it is until the owner decides whether that tool keeps the AdSense loader.
-PENDING = {'standard-galactic-alphabet-translator'}
+# The galactic tool is a kids' tool and loads no ads (owner, 10 Dec). Its privacy page says so, and that is true.
+NO_ADS = set(json.loads((root / 'scripts/ads-fix.json').read_text(encoding='utf-8'))['noAds'])
+PENDING = NO_ADS
 OLD_CLAIMS = re.compile(r'sets no advertising or analytics cookies|no cookie banner of its own|no other cookie banner|'
                         r'does not use analytics or ads|currently has no ads|this page will say so and name the provider', re.I)
 
@@ -66,17 +66,22 @@ for p in pages:
   if m:
     fail(f'old claim on {p.relative_to(root)}: {m.group(0)}')
   checked += 1
-print(f'PASS 3: {listed} text fixes applied; {checked} pages free of old ads and cookie claims (the galactic tool waits for the owner)')
+print(f'PASS 3: {listed} text fixes applied; {checked} pages free of old ads and cookie claims (the galactic tool has no ads)')
 
 ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 count = 0
 for sm in [root / 'sitemap.xml', *sorted(root.glob('*/sitemap-0.xml'))]:
   for loc in ET.parse(sm).getroot().iter(ns + 'loc'):
-    f = root / urlsplit(loc.text).path.strip('/') / 'index.html'
+    rel = urlsplit(loc.text).path.strip('/')
+    f = root / rel / 'index.html'
+    if rel.split('/')[0] in NO_ADS:
+      if 'adsbygoogle' in f.read_text(encoding='utf-8'):
+        fail(f'no-ads tool page loads AdSense: {loc.text}')
+      continue
     if 'adsbygoogle.js' not in f.read_text(encoding='utf-8'):
       fail(f'sitemap page without the AdSense loader: {loc.text}')
     count += 1
-print(f'PASS 4: AdSense loader on all {count} sitemap pages')
+print(f'PASS 4: AdSense loader on all {count} sitemap pages, none on the no-ads tools')
 
 
 def digest():

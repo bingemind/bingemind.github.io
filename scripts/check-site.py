@@ -195,7 +195,7 @@ for sitemap in r.rglob('*.xml'):
   if sitemap.name not in {'sitemap.xml','sitemap-0.xml'}:continue
   target=r/unquote(url.path).lstrip('/')
   if target.is_dir():target=target/'index.html'
-  if target.name=='index.html' and (not target.is_file() or 'adsbygoogle.js' not in target.read_text()):
+  if target.name=='index.html' and 'standard-galactic-alphabet-translator' not in target.parts and (not target.is_file() or 'adsbygoogle.js' not in target.read_text()):
    seo3_errors.append(f'Missing sitemap AdSense loader: {url.path}')
 tool_names={tool.name for tool in tool_dirs}
 for tool in tool_dirs:
@@ -244,7 +244,7 @@ for url,entry in seo4.items():
  if not 100<=n<=260:seo4_errors.append(f'SEO-4 word count {n}: {rel}')
  if re.search(r'[\u2013\u2014]',text) or re.search(r"\b(don't|doesn't|isn't|it's|can't|won't|you're|that's)\b",text,re.I):seo4_errors.append(f'SEO-4 dash or contraction: {rel}')
  if now.count('<h1')!=1:seo4_errors.append(f'SEO-4 H1 count: {rel}')
- if 'adsbygoogle.js' not in now:seo4_errors.append(f'SEO-4 ads loader missing: {rel}')
+ if 'adsbygoogle.js' not in now and not rel.startswith('standard-galactic-alphabet-translator/'):seo4_errors.append(f'SEO-4 ads loader missing: {rel}')
  old=subprocess.check_output(['git','show',baseline+':'+rel],cwd=r,text=True)
  for pat in [r'<title>.*?</title>',r'<link\b[^>]*rel="canonical"[^>]*>',r'<meta\b[^>]*name="description"[^>]*>',r'<meta\b[^>]*name="robots"[^>]*>']:
   if re.findall(pat,old,re.S)!=re.findall(pat,now,re.S):seo4_errors.append(f'SEO-4 head changed ({pat[:12]}): {rel}')

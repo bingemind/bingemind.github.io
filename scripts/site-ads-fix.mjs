@@ -4,6 +4,7 @@
 // 2. Replaces old sentences on per-tool privacy pages that say the site has no ads, no analytics
 //    or no cookie banner. Data: scripts/ads-fix.json ("privacy").
 // 3. Applies small text fixes to tool pages. Data: scripts/ads-fix.json ("pages").
+// 4. Removes the AdSense loader from every page of the tools in scripts/ads-fix.json ("noAds").
 // Run after scripts/site-shell.mjs whenever tool builds are copied in.
 // briefs/inject_adsense.py adds the loader to 404 pages again, and a tool rebuild brings the old
 // privacy text back. This script undoes both.
@@ -15,18 +16,19 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const data = JSON.parse(await readFile(path.join(root, 'scripts/ads-fix.json'), 'utf8'));
 const loader = /<script\b[^>]*adsbygoogle\.js[^>]*>\s*<\/script>\n?/g;
 const dated = /Last updated: (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 2026/;
-let errorPages = 0, privacyPages = 0, toolPages = 0;
+let errorPages = 0, privacyPages = 0, toolPages = 0, noAdsPages = 0;
 
-async function find404(dir) {
+async function findPages(dir, wanted) {
   const found = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
     const file = path.join(dir, entry.name);
-    if (entry.isDirectory()) found.push(...await find404(file));
-    else if (entry.name === '404.html') found.push(file);
+    if (entry.isDirectory()) found.push(...await findPages(file, wanted));
+    else if (wanted(entry.name)) found.push(file);
   }
   return found;
 }
+const find404 = dir => findPages(dir, name => name === '404.html');
 
 for (const file of await find404(root)) {
   const before = await readFile(file, 'utf8');
@@ -64,4 +66,12 @@ for (const rule of data.pages) {
   toolPages++;
 }
 
-console.log(`site-ads-fix: loader removed from ${errorPages} error pages, privacy text fixed on ${privacyPages} pages, text fixed on ${toolPages} tool pages.`);
+for (const slug of data.noAds) {
+  for (const file of await findPages(path.join(root, slug), name => name.endsWith('.html'))) {
+    const before = await readFile(file, 'utf8');
+    const html = before.replace(loader, '');
+    if (html !== before) { await writeFile(file, html); noAdsPages++; }
+  }
+}
+
+console.log(`site-ads-fix: loader removed from ${errorPages} error pages, privacy text fixed on ${privacyPages} pages, text fixed on ${toolPages} tool pages, loader removed from ${noAdsPages} no-ads pages.`);
