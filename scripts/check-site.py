@@ -61,6 +61,14 @@ if subprocess.check_output(['git','log','-1','--format=%s'],cwd=r,text=True).sta
 # Commits whose subject starts with SEO-4 are compared with the parent of the first one.
 seo4=json.loads((r/'scripts/seo-4.json').read_text()) if (r/'scripts/seo-4.json').is_file() else {}
 seo4_files={u.strip('/')+'/index.html' for u in seo4}
+adsfix=json.loads((r/'scripts/ads-fix.json').read_text()) if (r/'scripts/ads-fix.json').is_file() else {'privacy':[]}
+adsfix_rules={}
+for rule in adsfix['privacy']:
+ for slug in rule['files']:adsfix_rules.setdefault(slug+'/privacy/index.html',[]).append(rule)
+adsfix_files=set(adsfix_rules)
+def undo_adsfix(s,name):
+ for rule in adsfix_rules[name]:s=s.replace(rule['to'],rule['from'])
+ return re.sub(r'Last updated: [A-Z][a-z]+ \d{1,2}, 2026','Last updated: DATE',s)
 oldfiles=subprocess.check_output(['git','ls-tree','-r','--name-only',baseline],cwd=r,text=True).splitlines()
 checked=0; mains=0;new_scripts={}
 loader=re.search(r'<script[^>]*adsbygoogle\.js[^>]*></script>',(r/'cake-pan-converter/index.html').read_text())[0]
@@ -89,15 +97,18 @@ for name in oldfiles:
   getmain=lambda s:re.search(r'<main\b.*?</main>',s,re.S)[0]
   if name in seo4_files:
    # Listed pages may differ from baseline only by the SEO-4 block and the replacements in scripts/seo-4.json.
+   # Both sides get the same clean-up, so the check works when the baseline already holds SEO-4 (any later commit).
    e=seo4['/'+name[:-len('index.html')]]
-   rest=re.sub(r'<!-- bm-seo4 v1 -->.*?<!-- /bm-seo4 -->','',now,flags=re.S)
-   for before_text,after_text in e['replace']:
-    if after_text:rest=rest.replace(after_text,before_text)
-   oldm=old
-   for before_text,after_text in e['replace']:
-    if not after_text:oldm=oldm.replace(before_text,'')
-   assert getmain(oldm)==getmain(rest),('tool content changed',name)
+   def undo4(s):
+    s=re.sub(r'<!-- bm-seo4 v1 -->.*?<!-- /bm-seo4 -->','',s,flags=re.S)
+    for before_text,after_text in e['replace']:
+     s=s.replace(after_text,before_text) if after_text else s.replace(before_text,'')
+    return s
+   assert getmain(undo4(old))==getmain(undo4(now)),('tool content changed',name)
    mains+=1;continue
+  if name in adsfix_files:
+   # ADS-FIX replaces old cookie and ads sentences on per-tool privacy pages, and their date.
+   assert getmain(undo_adsfix(old,name))==getmain(undo_adsfix(now,name)),('tool content changed',name);mains+=1;continue
   assert getmain(old)==getmain(now),('tool content changed',name);mains+=1
 for p in pages:
  for typ,code in re.findall(r'<script([^>]*)>(.*?)</script>',p.read_text(),re.S):

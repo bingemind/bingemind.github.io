@@ -10,5 +10,7 @@ node scripts/site-seo-2.mjs
 node scripts/site-seo-3.mjs
 node scripts/site-seo-4.mjs
 node scripts/site-shell.mjs
+node scripts/site-ads-fix.mjs
 python3 scripts/check-site.py
 python3 scripts/check-wave0.py
+python3 scripts/check-ads-fix.py

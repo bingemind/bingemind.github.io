@@ -1,0 +1,88 @@
+{
+ "_note": "ADS-FIX 2026-12-10. Per-tool privacy pages: replace sentences that say the site has no ads, no analytics or no cookie banner. Run by scripts/site-ads-fix.mjs.",
+ "updated": "December 10, 2026",
+ "privacy": [
+  {
+   "files": [
+    "531-program-calculator",
+    "barbell-plate-calculator",
+    "gzclp-calculator",
+    "rpe-chart",
+    "track-split-calculator",
+    "warm-up-set-calculator"
+   ],
+   "from": "<p>Right now the site sets no advertising or analytics cookies. If ads or analytics are turned on, consent is shown through Google's consent message where the law requires it. You can also change your choice in your browser settings or by clearing cookies.</p>",
+   "to": "<p>The site has its own analytics cookie banner. Open it at any time with Cookie settings in the footer. Where the law requires it, Google shows a separate consent message for ads. You can also change your choice in your browser settings or by clearing cookies. The <a href=\"/privacy/\">main privacy policy</a> has the full details.</p>"
+  },
+  {
+   "files": [
+    "dpi-changer"
+   ],
+   "from": "<p>Right now the site sets no advertising or analytics cookies. If we switch them on, the site shows Google's consent message where the law requires it. You can change your choice there, in your browser settings, or by clearing cookies.</p>",
+   "to": "<p>The site has its own analytics cookie banner. Open it at any time with Cookie settings in the footer. Where the law requires it, Google shows a separate consent message for ads. You can also change your choice in your browser settings or by clearing cookies. The <a href=\"/privacy/\">main privacy policy</a> has the full details.</p>"
+  },
+  {
+   "files": [
+    "percent-of-1rm"
+   ],
+   "from": "<p>Right now the site sets no advertising or analytics cookies. If ads or analytics are turned on later, consent will be shown through Google's consent message where the law requires it. You can also change your choice in your browser settings or by clearing cookies.</p>",
+   "to": "<p>The site has its own analytics cookie banner. Open it at any time with Cookie settings in the footer. Where the law requires it, Google shows a separate consent message for ads. You can also change your choice in your browser settings or by clearing cookies. The <a href=\"/privacy/\">main privacy policy</a> has the full details.</p>"
+  },
+  {
+   "files": [
+    "animated-gradient-generator",
+    "baby-announcement-maker",
+    "banner-letter-maker",
+    "cash-drawer-counter",
+    "days-together-calculator",
+    "funny-award-certificate",
+    "hourly-to-salary-calculator",
+    "image-to-pdf",
+    "json-diff",
+    "mileage-log-maker",
+    "newspaper-clipping-maker",
+    "newspaper-front-page-maker",
+    "online-ruler",
+    "open-when-letters-kit",
+    "printable-flashcard-maker",
+    "rearrange-pdf-pages",
+    "scavenger-hunt-clue-cards",
+    "screen-size-checker",
+    "slides-handout-maker",
+    "smart-goals-worksheet-maker",
+    "text-diff",
+    "timeline-maker"
+   ],
+   "from": "<p>When ads or analytics are on, consent is shown through Google's consent message. You can also change your choice in your browser settings or by clearing cookies. This site has no cookie banner of its own.</p>",
+   "to": "<p>The site has its own analytics cookie banner. Open it at any time with Cookie settings in the footer. Where the law requires it, Google shows a separate consent message for ads. You can also change your choice in your browser settings or by clearing cookies. The <a href=\"/privacy/\">main privacy policy</a> has the full details.</p>"
+  },
+  {
+   "files": [
+    "markdown-to-pdf"
+   ],
+   "from": "<p>When ads are on, Google shows its own consent message where the law requires it, and you can change your choice there. You can also change it in your browser settings or by clearing cookies. The site has no other cookie banner.</p>",
+   "to": "<p>The site has its own analytics cookie banner. Open it at any time with Cookie settings in the footer. Where the law requires it, Google shows a separate consent message for ads. You can also change your choice in your browser settings or by clearing cookies. The <a href=\"/privacy/\">main privacy policy</a> has the full details.</p>"
+  },
+  {
+   "files": [
+    "rebar-weight-calculator"
+   ],
+   "from": "<p>The site does not use analytics or ads today. If we add Google Analytics or Google AdSense, we will update this page first. Those services set cookies",
+   "to": "<p>The site uses Google Analytics and may show Google AdSense ads. Those services set cookies"
+  },
+  {
+   "files": [
+    "shakespeare-translator"
+   ],
+   "from": "<p>This tool currently has no ads. A future advertising setup will require a policy update before it is switched on.</p>",
+   "to": "<p>The site may show Google AdSense ads on this page. Google and other third-party vendors use cookies to serve ads based on your earlier visits to this and other websites. You can opt out of personalized advertising in <a href=\"https://adssettings.google.com\" rel=\"noopener\">Google Ads Settings</a> or at <a href=\"https://www.aboutads.info\" rel=\"noopener\">aboutads.info</a>. The <a href=\"/privacy/\">main privacy policy</a> has the full details.</p>"
+  },
+  {
+   "files": [
+    "signature-to-png"
+   ],
+   "from": "<p>The site does not set cookies for the tool itself. If the site uses analytics or ads, this page will say so and name the provider.</p>",
+   "to": "<p>The tool itself sets no cookies. The site may show Google AdSense ads on this page. Google and other third-party vendors use cookies to serve ads based on your earlier visits to this and other websites. You can opt out of personalized advertising in <a href=\"https://adssettings.google.com\" rel=\"noopener\">Google Ads Settings</a> or at <a href=\"https://www.aboutads.info\" rel=\"noopener\">aboutads.info</a>. The <a href=\"/privacy/\">main privacy policy</a> has the full details.</p>"
+  }
+ ]
+}

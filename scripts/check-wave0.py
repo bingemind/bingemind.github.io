@@ -95,7 +95,9 @@ for f in tool_pages:
   old = subprocess.run(['git', 'show', f'{BASE}:{rel}'], cwd=root, capture_output=True, text=True)
   if old.returncode:
     continue
-  if old.stdout.count('<script') != read(f).count('<script'):
+  # The AdSense loader is not counted: ADS-FIX removes it from 404 pages on purpose.
+  scripts = lambda s: s.count('<script') - len(re.findall(r'<script\b[^>]*adsbygoogle\.js', s))
+  if scripts(old.stdout) != scripts(read(f)):
     fail(f'script count changed: {rel}')
   compared += 1
 print(f'PASS 4: theme toggle once on {len(tool_dirs)} tool homes, calculator and ruler controls present, script count equal to {BASE} on {compared} pages')
