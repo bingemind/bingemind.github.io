@@ -37,6 +37,14 @@ for p in pages:
     fail(f'empty ad box: {p.relative_to(root)}')
 print(f'PASS 2: no empty ad box on {len(pages)} pages')
 
+# The hand-built calculators made a floating total link at the bottom of phone screens.
+# A bottom anchor ad would sit next to it, so it stays hidden (ADS-2 rule).
+kits = sorted(root.glob('*/kit.css'))
+for p in kits:
+  if re.search(r'\.mini-total\s*\{\s*display:\s*flex', p.read_text(encoding='utf-8')):
+    fail(f'floating total link shown on phones: {p.relative_to(root)}')
+print(f'PASS 2b: no floating total link on phones in {len(kits)} hand-built calculators')
+
 data = json.loads((root / 'scripts/ads-fix.json').read_text(encoding='utf-8'))
 listed = 0
 for rule in data['privacy']:

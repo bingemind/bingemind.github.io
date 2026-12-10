@@ -263,7 +263,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; margin-top:
 .mini-total { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-radius: 14px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.25); transform: translateY(0); transition: transform .35s var(--ease), opacity .35s; }
 .mini-total b { font: 800 1.15rem var(--f-head); font-variant-numeric: tabular-nums; }
 .mini-total.away { transform: translateY(130%); opacity: 0; pointer-events: none; }
-@media (max-width: 860px) { .mini-total { display: flex; } body { padding-bottom: 76px; } }
+/* ADS-FIX 2026-12-10: no floating total link on phones. A bottom anchor ad would sit next to it (ADS-2 rule: nothing tappable pinned to a screen edge). */
 .rate-table td, .rate-table th { text-align: right; }
 .rate-table td:first-child, .rate-table th:first-child { text-align: left; }
 .site-foot { margin-top: 40px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
