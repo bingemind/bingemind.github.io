@@ -65,6 +65,7 @@ adsfix=json.loads((r/'scripts/ads-fix.json').read_text()) if (r/'scripts/ads-fix
 adsfix_rules={}
 for rule in adsfix['privacy']:
  for slug in rule['files']:adsfix_rules.setdefault(slug+'/privacy/index.html',[]).append(rule)
+for rule in adsfix.get('pages',[]):adsfix_rules.setdefault(rule['file'],[]).append(rule)
 adsfix_files=set(adsfix_rules)
 def undo_adsfix(s,name):
  for rule in adsfix_rules[name]:s=s.replace(rule['to'],rule['from'])
@@ -107,7 +108,7 @@ for name in oldfiles:
    assert getmain(undo4(old))==getmain(undo4(now)),('tool content changed',name)
    mains+=1;continue
   if name in adsfix_files:
-   # ADS-FIX replaces old cookie and ads sentences on per-tool privacy pages, and their date.
+   # ADS-FIX replaces old cookie and ads sentences on per-tool privacy pages (and their date) and a few tool page lines.
    assert getmain(undo_adsfix(old,name))==getmain(undo_adsfix(now,name)),('tool content changed',name);mains+=1;continue
   assert getmain(old)==getmain(now),('tool content changed',name);mains+=1
 for p in pages:

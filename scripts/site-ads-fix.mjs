@@ -2,7 +2,8 @@
 // ADS-FIX (2026-12-10). AdSense review fixes for tool build output. Safe to run many times.
 // 1. Removes the AdSense loader from every 404.html. Google does not allow ads on error pages.
 // 2. Replaces old sentences on per-tool privacy pages that say the site has no ads, no analytics
-//    or no cookie banner. Data: scripts/ads-fix.json.
+//    or no cookie banner. Data: scripts/ads-fix.json ("privacy").
+// 3. Applies small text fixes to tool pages. Data: scripts/ads-fix.json ("pages").
 // Run after scripts/site-shell.mjs whenever tool builds are copied in.
 // briefs/inject_adsense.py adds the loader to 404 pages again, and a tool rebuild brings the old
 // privacy text back. This script undoes both.
@@ -14,7 +15,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const data = JSON.parse(await readFile(path.join(root, 'scripts/ads-fix.json'), 'utf8'));
 const loader = /<script\b[^>]*adsbygoogle\.js[^>]*>\s*<\/script>\n?/g;
 const dated = /Last updated: (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 2026/;
-let errorPages = 0, privacyPages = 0;
+let errorPages = 0, privacyPages = 0, toolPages = 0;
 
 async function find404(dir) {
   const found = [];
@@ -54,4 +55,13 @@ for (const [file, rules] of byFile) {
   if (html !== before) { await writeFile(file, html); privacyPages++; }
 }
 
-console.log(`site-ads-fix: loader removed from ${errorPages} error pages, privacy text fixed on ${privacyPages} pages.`);
+for (const rule of data.pages) {
+  const file = path.join(root, rule.file);
+  const before = await readFile(file, 'utf8');
+  if (before.includes(rule.to)) continue;
+  if (!before.includes(rule.from)) throw new Error(`Text to replace not found in ${rule.file}: ${rule.from.slice(0, 60)}`);
+  await writeFile(file, before.split(rule.from).join(rule.to));
+  toolPages++;
+}
+
+console.log(`site-ads-fix: loader removed from ${errorPages} error pages, privacy text fixed on ${privacyPages} pages, text fixed on ${toolPages} tool pages.`);

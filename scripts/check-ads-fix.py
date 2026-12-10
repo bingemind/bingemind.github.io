@@ -2,7 +2,7 @@
 """Static checks for ADS-FIX (2026-12-10). No network. Exits 1 on the first failure.
 1. No 404 page loads AdSense. Google does not allow ads on error pages.
 2. No page shows an empty "Advertisement" box.
-3. Per-tool privacy pages do not say the site has no ads, no analytics or no cookie banner.
+3. Per-tool privacy pages do not say the site has no ads, no analytics or no cookie banner. Tool page text fixes are in place.
 4. Every sitemap page still loads AdSense.
 5. A repeat run of scripts/site-ads-fix.mjs changes nothing."""
 import hashlib, json, re, subprocess, sys
@@ -45,6 +45,11 @@ for rule in data['privacy']:
     if rule['from'] in s or rule['to'] not in s:
       fail(f'privacy fix not applied: {slug}')
     listed += 1
+for rule in data.get('pages', []):
+  s = (root / rule['file']).read_text(encoding='utf-8')
+  if rule['to'] not in s or s.count(rule['to']) != 1:
+    fail(f'page fix not applied once: {rule["file"]}')
+  listed += 1
 checked = 0
 for p in sorted(root.glob('*/privacy/index.html')):
   slug = p.parts[-3]
@@ -54,7 +59,7 @@ for p in sorted(root.glob('*/privacy/index.html')):
   if m:
     fail(f'old claim on {slug}/privacy/: {m.group(0)}')
   checked += 1
-print(f'PASS 3: {listed} privacy fixes applied; {checked} per-tool privacy pages free of old claims ({len(PENDING)} waits for the owner)')
+print(f'PASS 3: {listed} text fixes applied; {checked} per-tool privacy pages free of old claims ({len(PENDING)} waits for the owner)')
 
 ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 count = 0

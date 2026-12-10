@@ -1,5 +1,5 @@
 {
- "_note": "ADS-FIX 2026-12-10. Per-tool privacy pages: replace sentences that say the site has no ads, no analytics or no cookie banner. Run by scripts/site-ads-fix.mjs.",
+ "_note": "ADS-FIX 2026-12-10. privacy: per-tool privacy pages, replace sentences that say the site has no ads, no analytics or no cookie banner. pages: other text fixes in tool pages. Run by scripts/site-ads-fix.mjs.",
  "updated": "December 10, 2026",
  "privacy": [
   {
@@ -83,6 +83,13 @@
    ],
    "from": "<p>The site does not set cookies for the tool itself. If the site uses analytics or ads, this page will say so and name the provider.</p>",
    "to": "<p>The tool itself sets no cookies. The site may show Google AdSense ads on this page. Google and other third-party vendors use cookies to serve ads based on your earlier visits to this and other websites. You can opt out of personalized advertising in <a href=\"https://adssettings.google.com\" rel=\"noopener\">Google Ads Settings</a> or at <a href=\"https://www.aboutads.info\" rel=\"noopener\">aboutads.info</a>. The <a href=\"/privacy/\">main privacy policy</a> has the full details.</p>"
+  }
+ ],
+ "pages": [
+  {
+   "file": "signature-to-png/index.html",
+   "from": "<li>This makes a picture of your signature. It is not a certified electronic signature.</li>",
+   "to": "<li>This makes a picture of your signature. It is not a certified electronic signature.</li> <li>Only use your own signature. Do not copy another person's signature without their permission.</li>"
   }
  ]
 }
